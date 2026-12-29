@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>BOXYARD — v1.12</title>
+    <title>BOXYARD — v1.16</title>
 
     <!-- Meta / SEO / iOS PWA Integration -->
     <meta name="application-name" content="BOXYARD">
@@ -1286,9 +1286,95 @@
             padding: 9px;
             font-size: 11px;
         }
+
+        /* ------------------ DEVELOPER NOTIFICATION POPUP (v1.14) ------------------ */
+        #devNotificationOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.52);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 5000;
+            padding: 16px;
+        }
+        .dev-notif-card {
+            background: #ffffff;
+            border: 2px solid var(--border-color);
+            box-shadow: 6px 6px 0px var(--border-color);
+            width: 100%;
+            max-width: 440px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: devNotifPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .dev-notif-scroll-list {
+            overflow-y: auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .dev-notif-item {
+            border: 1.5px solid var(--border-color);
+            background: #fafafa;
+            overflow: hidden;
+        }
+        .dev-notif-footer {
+            padding: 12px 14px;
+            border-top: 1.5px solid var(--border-color);
+            background: #ffffff;
+        }
+        @keyframes devNotifPop {
+            from { transform: scale(0.93); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .dev-notif-img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1.5px solid var(--border-color);
+            background: #f5f5f5;
+        }
+        .dev-notif-body {
+            padding: 18px;
+            text-align: center;
+        }
+        .dev-notif-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 8px;
+        }
+        .dev-notif-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: #222222;
+            line-height: 1.5;
+            white-space: pre-line;
+            margin-bottom: 16px;
+        }
+
     </style>
 </head>
 <body>
+
+    <!-- Developer Notification Popup (v1.16 - Scrollable All Notifications) -->
+    <div id="devNotificationOverlay" onclick="closeDevNotification(event)">
+        <div class="dev-notif-card" onclick="event.stopPropagation()">
+            <div id="devNotifList" class="dev-notif-scroll-list"></div>
+            <div class="dev-notif-footer">
+                <button type="button" class="btn-boxy btn-boxy-primary" style="width:100%; padding:10px;" onclick="closeDevNotification()">OK, GOT IT</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Internal Centered Notification & Confirmation Dialog Modal -->
     <div id="internalDialogOverlay">
@@ -1362,25 +1448,57 @@
                 <div class="filter-grid">
                     <div class="form-group" style="margin-bottom:0;">
                         <label>City Location</label>
-                        <div id="filterCityContainer"></div>
+                        <select id="filterCitySelect" class="searchable-input" onchange="visibleMarketCount = PAGE_SIZE; renderMarketplaceListings()">
+                            <option value="All Cities">All Cities</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Bengaluru">Bengaluru</option>
+                            <option value="Delhi NCR">Delhi NCR</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Kolkata">Kolkata</option>
+                        </select>
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
                         <label>Configuration</label>
-                        <div id="filterBhkContainer"></div>
+                        <select id="filterBhkSelect" class="searchable-input" onchange="visibleMarketCount = PAGE_SIZE; renderMarketplaceListings()">
+                            <option value="All BHKs">All BHKs</option>
+                            <option value="1 RK">1 RK</option>
+                            <option value="1 BHK">1 BHK</option>
+                            <option value="2 BHK">2 BHK</option>
+                            <option value="3 BHK">3 BHK</option>
+                            <option value="4 BHK">4 BHK</option>
+                            <option value="5+ BHK / NA">5+ BHK / NA</option>
+                        </select>
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
                         <label>Transaction</label>
-                        <div id="filterTxContainer"></div>
+                        <select id="filterTxSelect" class="searchable-input" onchange="visibleMarketCount = PAGE_SIZE; renderMarketplaceListings()">
+                            <option value="All Properties">All Properties</option>
+                            <option value="For Sale">For Sale</option>
+                            <option value="For Rent">For Rent</option>
+                            <option value="Commercial Lease">Commercial Lease</option>
+                        </select>
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
                         <label>Maximum Budget</label>
-                        <div id="filterBudgetContainer"></div>
+                        <select id="filterBudgetSelect" class="searchable-input" onchange="visibleMarketCount = PAGE_SIZE; renderMarketplaceListings()">
+                            <option value="Any Budget">Any Budget</option>
+                            <option value="5000000">Up to ₹ 50 Lakh</option>
+                            <option value="10000000">Up to ₹ 1 Crore</option>
+                            <option value="20000000">Up to ₹ 2 Crore</option>
+                            <option value="50000000">Up to ₹ 5 Crore</option>
+                            <option value="100000000">Up to ₹ 10 Crore</option>
+                        </select>
                     </div>
                     <button class="btn-boxy" onclick="resetMarketplaceFilters()" style="height:36px;">Reset</button>
                 </div>
             </div>
 
             <div id="marketplaceGrid" class="grid"></div>
+            <div id="viewMoreWrap" style="text-align:center; margin-top:18px; display:none;">
+                <button type="button" class="btn-boxy btn-boxy-primary" id="btnViewMore" onclick="loadMoreProperties()" style="padding:10px 24px;">View More (15)</button>
+            </div>
         </section>
 
         <!-- ================= SECTION 2: POST PROPERTY ================= -->
@@ -1884,6 +2002,8 @@
         let uploadedPhotoBuffer = [];
         let authMode = 'login';
         let myListingsFilter = 'Live';
+        let visibleMarketCount = 15;
+        const PAGE_SIZE = 15;
         let userIdCheckTimer = null;
         let isUserIdAvailable = true;
 
@@ -1965,6 +2085,90 @@
             el.innerHTML = html;
         }
 
+
+        /* ---------------- DEVELOPER NOTIFICATION POPUP (v1.15 - Activity Frequency) ---------------- */
+        function getTodayKeyIST() {
+            const now = new Date();
+            const ist = new Date(now.getTime() + (5.5 * 60 * 60 * 1000));
+            const dd = String(ist.getUTCDate()).padStart(2, '0');
+            const mm = String(ist.getUTCMonth() + 1).padStart(2, '0');
+            const yyyy = ist.getUTCFullYear();
+            return `${dd}/${mm}/${yyyy}`;
+        }
+
+        function simpleNotifHash(str) {
+            let h = 0;
+            for (let i = 0; i < str.length; i++) {
+                h = ((h << 5) - h) + str.charCodeAt(i);
+                h |= 0;
+            }
+            return String(h);
+        }
+
+        async function checkDeveloperNotification() {
+            try {
+                const res = await apiRequest({ action: 'fetchNotification' });
+                if (!res || res.status !== 'success') return;
+
+                const rawList = Array.isArray(res.notifications)
+                    ? res.notifications
+                    : (res.data ? [res.data] : []);
+
+                const eligible = rawList.filter(item => {
+                    if (!item) return false;
+                    const image = (item.image || '').toString().trim();
+                    const title = (item.title || '').toString().trim();
+                    const body = (item.body || '').toString().trim();
+                    if (!image && !title && !body) return false;
+
+                    const freq = (item.activity || 'Everytime').toString().trim().toLowerCase();
+                    const sigKey = 'by_notif_seen_' + simpleNotifHash(`${image}|${title}|${body}`);
+
+                    if (freq === 'first time' || freq === 'firsttime' || freq === 'once') {
+                        if (localStorage.getItem(sigKey) === 'seen') return false;
+                        localStorage.setItem(sigKey, 'seen');
+                    } else if (freq === 'once in a day' || freq === 'daily' || freq === 'once a day') {
+                        const today = getTodayKeyIST();
+                        if (localStorage.getItem(sigKey) === today) return false;
+                        localStorage.setItem(sigKey, today);
+                    }
+                    return true;
+                });
+
+                if (eligible.length === 0) return;
+
+                const listEl = document.getElementById('devNotifList');
+                listEl.innerHTML = eligible.map(item => {
+                    const imgHtml = item.image
+                        ? `<img class="dev-notif-img" src="${item.image}" alt="Announcement" onerror="this.style.display='none'">`
+                        : '';
+                    const titleHtml = item.title
+                        ? `<div class="dev-notif-title">${item.title}</div>`
+                        : '';
+                    const bodyHtml = item.body
+                        ? `<div class="dev-notif-text" style="margin-bottom:0;">${item.body}</div>`
+                        : '';
+                    return `
+                        <div class="dev-notif-item">
+                            ${imgHtml}
+                            <div class="dev-notif-body">
+                                ${titleHtml}
+                                ${bodyHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('devNotificationOverlay').style.display = 'flex';
+            } catch (e) {
+                // Silent fail if notification tab is empty or unreachable
+            }
+        }
+
+        function closeDevNotification() {
+            document.getElementById('devNotificationOverlay').style.display = 'none';
+        }
+
         /* ---------------- INIT ---------------- */
         window.addEventListener('DOMContentLoaded', () => {
             initSearchableControls();
@@ -1972,6 +2176,7 @@
             loadPropertiesFromSheet();
             if (currentUser) loadLeadsFromSheet();
             recalculateEMI();
+            checkDeveloperNotification();
         });
 
         /* ---------------- AUTH & BACKGROUND USER ID CHECK ---------------- */
@@ -2264,18 +2469,7 @@
         let formTx, formProp, formBhk, formCity, formFacing, formPossession, formParkingCount, formParkingType;
 
         function initSearchableControls() {
-            filterCity = new SearchableTypeahead('filterCityContainer', ['All Cities', 'Mumbai', 'Bengaluru', 'Delhi NCR', 'Pune', 'Hyderabad', 'Chennai', 'Kolkata'], {
-                initialValue: 'All Cities', placeholder: 'Filter City', onChange: () => renderMarketplaceListings()
-            });
-            filterBhk = new SearchableTypeahead('filterBhkContainer', ['All BHKs', '1 RK', '1 BHK', '2 BHK', '3 BHK', '4 BHK', '5+ BHK / NA'], {
-                initialValue: 'All BHKs', placeholder: 'Filter BHK', onChange: () => renderMarketplaceListings()
-            });
-            filterTx = new SearchableTypeahead('filterTxContainer', ['All Properties', 'For Sale', 'For Rent', 'Commercial Lease'], {
-                initialValue: 'All Properties', placeholder: 'Filter Transaction', onChange: () => renderMarketplaceListings()
-            });
-            filterBudget = new SearchableTypeahead('filterBudgetContainer', ['Any Budget', '₹ 50 Lakh', '₹ 1 Crore', '₹ 2 Crore', '₹ 5 Crore', '₹ 10+ Crore'], {
-                initialValue: 'Any Budget', placeholder: 'Filter Budget', onChange: () => renderMarketplaceListings()
-            });
+
 
             formTx = new SearchableTypeahead('fieldTxType', ['For Sale', 'For Rent', 'Commercial Lease'], { initialValue: '', placeholder: 'Choose Transaction...' });
             formProp = new SearchableTypeahead('fieldPropType', ['Apartment', 'Independent Villa', 'Penthouse', 'Plot / Land', 'Commercial Office'], { initialValue: '', placeholder: 'Choose Type...' });
@@ -2825,32 +3019,44 @@
             const grid = document.getElementById('marketplaceGrid');
             grid.innerHTML = '';
 
-            const selCity = filterCity ? filterCity.getValue() : 'All Cities';
-            const selBhk = filterBhk ? filterBhk.getValue() : 'All BHKs';
-            const selTx = filterTx ? filterTx.getValue() : 'All Properties';
-            const selBudget = filterBudget ? filterBudget.getValue() : 'Any Budget';
+            const selCity = document.getElementById('filterCitySelect')?.value || 'All Cities';
+            const selBhk = document.getElementById('filterBhkSelect')?.value || 'All BHKs';
+            const selTx = document.getElementById('filterTxSelect')?.value || 'All Properties';
+            const selBudget = document.getElementById('filterBudgetSelect')?.value || 'Any Budget';
 
             const filtered = propertyStore.filter(p => {
                 // Archived / Sold listings are hidden from public marketplace
                 if (p.status === 'Archived') return false;
-                if (selCity && selCity !== 'All Cities' && p.city.toLowerCase() !== selCity.toLowerCase()) return false;
+                if (selCity && selCity !== 'All Cities' && (p.city || '').toLowerCase() !== selCity.toLowerCase()) return false;
                 if (selBhk && selBhk !== 'All BHKs' && p.bhk !== selBhk) return false;
                 if (selTx && selTx !== 'All Properties' && p.txType !== selTx) return false;
-                if (selBudget === '₹ 50 Lakh' && p.price > 5000000) return false;
-                if (selBudget === '₹ 1 Crore' && p.price > 10000000) return false;
-                if (selBudget === '₹ 2 Crore' && p.price > 20000000) return false;
-                if (selBudget === '₹ 5 Crore' && p.price > 50000000) return false;
+                if (selBudget && selBudget !== 'Any Budget' && Number(p.price) > Number(selBudget)) return false;
                 return true;
             });
 
-            document.getElementById('totalListingsCounter').innerText = `${filtered.length} Properties Available`;
+            document.getElementById('totalListingsCounter').innerText = `${filtered.length} Properties`;
+
+            const viewMoreWrap = document.getElementById('viewMoreWrap');
+            const btnViewMore = document.getElementById('btnViewMore');
 
             if (filtered.length === 0) {
+                if (viewMoreWrap) viewMoreWrap.style.display = 'none';
                 grid.innerHTML = `<div class="empty-display-box" style="grid-column:1/-1;">No properties available matching your filters.</div>`;
                 return;
             }
 
-            filtered.forEach(p => {
+            const sliceToShow = filtered.slice(0, visibleMarketCount);
+            if (viewMoreWrap && btnViewMore) {
+                if (filtered.length > visibleMarketCount) {
+                    const remaining = filtered.length - visibleMarketCount;
+                    btnViewMore.innerText = `View More (${Math.min(PAGE_SIZE, remaining)} of ${remaining} remaining)`;
+                    viewMoreWrap.style.display = 'block';
+                } else {
+                    viewMoreWrap.style.display = 'none';
+                }
+            }
+
+            sliceToShow.forEach(p => {
                 const cover = p.images.find(img => img.isCover) || p.images[0] || { url: FALLBACK_NO_IMAGE_URL, tag: 'Property' };
                 const ratePerSqFt = p.carpetArea > 0 ? `₹ ${Math.round(p.price / p.carpetArea).toLocaleString('en-IN')}/sq.ft` : '';
                 const parkingLabel = (p.parkingCount && !p.parkingCount.includes("None")) ? `${p.parkingCount} (${p.parkingType || 'Covered'})` : '';
@@ -2895,7 +3101,7 @@
                         </div>
                         <div class="card-actions-bar">
                             <button class="btn-boxy btn-boxy-primary" style="flex:1;" onclick="openFullscreenModal('${p.id}')">View Details</button>
-                            <button class="btn-boxy" onclick="sharePropertyWhatsApp('${escape(p.society || p.title)}', '${p.price}', '${p.locality}')">WhatsApp</button>
+                            <button class="btn-boxy" onclick="sharePropertyWhatsApp('${p.id}')">WhatsApp</button>
                         </div>
                     </div>
                 `;
@@ -2903,11 +3109,20 @@
             });
         }
 
+        function loadMoreProperties() {
+            visibleMarketCount += PAGE_SIZE;
+            renderMarketplaceListings();
+        }
+
         function resetMarketplaceFilters() {
-            if (filterCity) filterCity.setValue('All Cities');
-            if (filterBhk) filterBhk.setValue('All BHKs');
-            if (filterTx) filterTx.setValue('All Properties');
-            if (filterBudget) filterBudget.setValue('Any Budget');
+            const c = document.getElementById('filterCitySelect');
+            if (c) c.value = 'All Cities';
+            const b = document.getElementById('filterBhkSelect');
+            if (b) b.value = 'All BHKs';
+            const t = document.getElementById('filterTxSelect');
+            if (t) t.value = 'All Properties';
+            const bg = document.getElementById('filterBudgetSelect');
+            if (bg) bg.value = 'Any Budget';
             renderMarketplaceListings();
         }
 
@@ -3052,7 +3267,7 @@
                 openInquiryModal(p.id, p.ownerId, escape(p.society || p.title));
             };
             document.getElementById('fsWhatsAppBtn').onclick = () => {
-                sharePropertyWhatsApp(escape(p.society || p.title), p.price, p.locality);
+                sharePropertyWhatsApp(p.id);
             };
             document.getElementById('fullscreenDetailModal').style.display = 'flex';
         }
@@ -3276,8 +3491,35 @@
             document.body.removeChild(link);
         }
 
-        function sharePropertyWhatsApp(titleEsc, price, loc) {
-            const text = `Check out this property on BOXYARD:\n*${unescape(titleEsc)}*\nPrice: ₹ ${Number(price).toLocaleString('en-IN')}\nLocation: ${loc}`;
+        function sharePropertyWhatsApp(propId) {
+            const p = propertyStore.find(x => x.id === propId);
+            if (!p) return;
+            const amenitiesStr = (p.amenities && p.amenities.length > 0) ? p.amenities.join(', ') : 'Standard Society Amenities';
+            const parkingStr = (p.parkingCount && !p.parkingCount.includes('None'))
+                ? `${p.parkingCount}${p.parkingType ? ' (' + p.parkingType + ')' : ''}`
+                : 'None';
+            const lines = [
+                `*${p.society || p.title}*`,
+                `Property ID: ${p.id}`,
+                `Transaction: ${p.txType || 'N/A'}`,
+                `Category: ${p.propType || 'N/A'}`,
+                `Configuration: ${p.bhk || 'N/A'}`,
+                `Location: ${p.locality || ''}${p.city ? ', ' + p.city : ''}`,
+                `Price: ₹ ${formatIndianCurrencyString(p.price)} ${convertAmountToIndianWords(p.price)}`,
+                `RERA Carpet Area: ${p.carpetArea ? p.carpetArea + ' Sq.Ft' : 'N/A'}`,
+                `Super Built-Up Area: ${p.superArea ? p.superArea + ' Sq.Ft' : 'N/A'}`,
+                `Facing: ${p.facing || 'N/A'}`,
+                `Possession: ${p.possession || 'N/A'}`,
+                `Car Parking: ${parkingStr}`,
+                `Floor Placement: ${p.floor || 'N/A'}`,
+                `RERA Registration: ${p.rera || 'NA'}`,
+                `Amenities: ${amenitiesStr}`,
+                `Remarks: ${p.description || 'N/A'}`,
+                ``,
+                `To know more about this flat:`,
+                `https://boxyardpro.vercel.app/`
+            ];
+            const text = lines.join('\n');
             window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
         }
 
@@ -3296,6 +3538,57 @@
             document.getElementById('resTotalInterest').innerText = `₹ ${Math.round(totalInterest).toLocaleString('en-IN')}`;
             document.getElementById('resTotalRepayment').innerText = `₹ ${Math.round(totalRepayment).toLocaleString('en-IN')}`;
         }
+
+
+        /* ---------------- SILENT BACKGROUND AUTO-REFRESH (EVERY 2 SECONDS, NO SPINNER) ---------------- */
+        let isSilentSyncRunning = false;
+        let lastPropsSignature = "";
+        let lastLeadsSignature = "";
+
+        async function silentBackgroundSync() {
+            if (isSilentSyncRunning || document.hidden) return;
+            // Don't interrupt while user is actively editing/posting a property or inside a modal
+            const postActive = document.getElementById('sec-post')?.classList.contains('active-section');
+            const profileActive = document.getElementById('sec-profile')?.classList.contains('active-section');
+            if (postActive || profileActive) return;
+
+            isSilentSyncRunning = true;
+            try {
+                // Silent properties sync
+                const propRes = await apiRequest({ action: 'fetchProperties' });
+                if (propRes.status === 'success' && Array.isArray(propRes.data)) {
+                    const sig = JSON.stringify(propRes.data);
+                    if (sig !== lastPropsSignature) {
+                        lastPropsSignature = sig;
+                        propertyStore = propRes.data.map(row => normalizeProperty(row));
+                        renderMarketplaceListings();
+                        renderUserOwnedListings();
+                    }
+                }
+
+                // Silent leads sync when logged in
+                if (currentUser && currentUser.userId) {
+                    const leadRes = await apiRequest({ action: 'fetchLeads', ownerId: currentUser.userId });
+                    if (leadRes.status === 'success' && Array.isArray(leadRes.data)) {
+                        const lSig = JSON.stringify(leadRes.data);
+                        if (lSig !== lastLeadsSignature) {
+                            lastLeadsSignature = lSig;
+                            leadsStore = leadRes.data;
+                            updateLeadsBadge();
+                            renderLeadsPipeline();
+                            renderUserOwnedListings();
+                        }
+                    }
+                }
+            } catch (e) {
+                // Fail silently with no spinners or alerts
+            } finally {
+                isSilentSyncRunning = false;
+            }
+        }
+
+        // Start silent polling every 2 seconds
+        setInterval(silentBackgroundSync, 2000);
 
         /* ---------------- NAVIGATION ---------------- */
         function switchTab(targetTab) {
