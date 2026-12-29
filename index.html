@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>BOXYARD - v1.06</title>
+    <title>BOXYARD — v1.07</title>
 
     <!-- Meta / SEO / iOS PWA Integration -->
     <meta name="application-name" content="BOXYARD">
@@ -37,7 +37,7 @@
             margin: 0;
             padding: 0;
             font-family: var(--font-family);
-            border-radius: 0px !important; /* Strict Boxy Design Across Entire App */
+            border-radius: 0px !important;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -48,56 +48,6 @@
             overflow-x: hidden;
             font-size: 13px;
             line-height: 1.45;
-        }
-
-        /* ------------------ 1-SEC INITIAL SPLASH PULSE OVERLAY ------------------ */
-        #appSplashLoader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: var(--primary);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-
-        .splash-logo-container {
-            width: 110px;
-            height: 110px;
-            background: #ffffff;
-            border: 2px solid #000000;
-            box-shadow: 4px 4px 0px #000000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-            animation: boxyLogoPulse 1s ease-in-out infinite;
-        }
-
-        .splash-logo-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .splash-subtext {
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-top: 18px;
-            text-transform: uppercase;
-        }
-
-        @keyframes boxyLogoPulse {
-            0% { transform: scale(0.92); opacity: 0.85; }
-            50% { transform: scale(1.05); opacity: 1; }
-            100% { transform: scale(0.92); opacity: 0.85; }
         }
 
         /* ------------------ BOXY BUTTONS & BADGES ------------------ */
@@ -127,6 +77,12 @@
         .btn-boxy:active {
             transform: translate(1px, 1px);
             box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        .btn-boxy:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .btn-boxy-primary {
@@ -234,7 +190,7 @@
         }
 
         .profile-corner-btn {
-            width: 36px;
+            min-width: 36px;
             height: 36px;
             background: var(--surface);
             border: 1px solid var(--border-color);
@@ -243,8 +199,12 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            padding: 0;
+            padding: 0 8px;
+            gap: 6px;
             transition: all 0.15s ease;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
         }
 
         .profile-corner-btn:hover {
@@ -381,6 +341,12 @@
             box-shadow: 2px 2px 0px var(--border-color);
         }
 
+        .searchable-input[readonly] {
+            background-color: #efefef;
+            color: #555555;
+            cursor: not-allowed;
+        }
+
         .dropdown-results-tray {
             position: absolute;
             top: calc(100% + 2px);
@@ -397,14 +363,8 @@
         }
 
         @keyframes dropdownSlideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .dropdown-item-row {
@@ -425,7 +385,7 @@
             border-bottom: none;
         }
 
-        /* ------------------ FILTER TOOLBAR (MARKETPLACE) ------------------ */
+        /* ------------------ FILTER TOOLBAR ------------------ */
         .filter-panel {
             background: #ffffff;
             border: 1px solid var(--border-color);
@@ -449,15 +409,11 @@
         }
 
         @media (min-width: 640px) {
-            .grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (min-width: 980px) {
-            .grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
+            .grid { grid-template-columns: repeat(3, 1fr); }
         }
 
         .prop-card {
@@ -598,9 +554,45 @@
             display: flex;
             gap: 6px;
             margin-top: 10px;
-            border-top: 1px solid #ffffff;
+            border-top: 1px solid #e5e5e5;
             padding-top: 10px;
         }
+
+        /* ------------------ SKELETON SHIMMER LOADING (NO PULSE) ------------------ */
+        .skel-card {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            box-shadow: 3px 3px 0px var(--border-color);
+            overflow: hidden;
+        }
+
+        .skel {
+            position: relative;
+            overflow: hidden;
+            background: #e4e4e4;
+        }
+
+        .skel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            transform: translateX(-100%);
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 100%);
+            animation: skelShimmer 1.25s infinite linear;
+        }
+
+        @keyframes skelShimmer {
+            100% { transform: translateX(100%); }
+        }
+
+        .skel-img { height: 175px; border-bottom: 1px solid var(--border-color); }
+        .skel-body { padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+        .skel-line { height: 12px; width: 100%; }
+        .skel-line.lg { height: 18px; width: 55%; }
+        .skel-line.md { width: 80%; }
+        .skel-line.sm { width: 45%; }
+        .skel-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+        .skel-btn { height: 30px; }
 
         /* ------------------ POST PROPERTY FORM ------------------ */
         .form-layout-box {
@@ -617,9 +609,7 @@
         }
 
         @media (min-width: 600px) {
-            .form-row-2 {
-                grid-template-columns: 1fr 1fr;
-            }
+            .form-row-2 { grid-template-columns: 1fr 1fr; }
         }
 
         .form-row-3 {
@@ -629,9 +619,7 @@
         }
 
         @media (min-width: 768px) {
-            .form-row-3 {
-                grid-template-columns: 1fr 1fr 1fr;
-            }
+            .form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
         }
 
         .currency-words-label {
@@ -642,7 +630,6 @@
             min-height: 14px;
         }
 
-        /* Amenities Multi-Select Grid */
         .amenities-group-container {
             border: 1px solid var(--border-color);
             background: #fbfbfb;
@@ -694,7 +681,6 @@
             height: 14px;
         }
 
-        /* Photo Upload & Classification Matrix */
         .photo-upload-zone {
             border: 2px dashed var(--border-color);
             padding: 18px;
@@ -785,7 +771,6 @@
             text-transform: uppercase;
         }
 
-        /* Description Box & AI Tools */
         textarea.boxy-textarea {
             width: 100%;
             height: 110px;
@@ -812,26 +797,33 @@
             font-weight: 700;
         }
 
-        .char-counter {
-            color: #666666;
+        .char-counter { color: #666666; }
+        .char-counter.invalid { color: #d32f2f; }
+        .char-counter.valid { color: #2e7d32; }
+
+        /* ------------------ AUTH TABS & AVAILABILITY STATUS ------------------ */
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
         }
 
-        .char-counter.invalid {
-            color: #d32f2f;
+        .userid-status {
+            font-size: 10px;
+            font-weight: 700;
+            margin-top: 4px;
+            min-height: 14px;
         }
+        .userid-status.checking { color: #666666; }
+        .userid-status.ok { color: #2e7d32; }
+        .userid-status.taken { color: #d32f2f; }
 
-        .char-counter.valid {
-            color: #2e7d32;
-        }
-
-        /* ------------------ BLURRED POSTING LOADER (1-2s RANDOM) ------------------ */
+        /* ------------------ BLURRED POSTING LOADER ------------------ */
         .blur-upload-backdrop {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(255, 255, 255, 0.75);
+            inset: 0;
+            background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             display: none;
@@ -880,14 +872,25 @@
             color: #555555;
         }
 
-        /* ------------------ SUCCESS SUMMARY MODAL ------------------ */
-        .success-summary-card {
+        /* ------------------ MODALS ------------------ */
+        .modal-shade {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1500;
+            padding: 14px;
+        }
+
+        .modal-body, .success-summary-card {
             background: #ffffff;
             border: 2px solid var(--border-color);
-            box-shadow: 6px 6px 0px var(--border-color);
+            box-shadow: 5px 5px 0px var(--border-color);
             width: 100%;
-            max-width: 480px;
-            padding: 20px;
+            max-width: 460px;
+            padding: 18px;
         }
 
         .success-badge-header {
@@ -901,13 +904,12 @@
             font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
             margin-bottom: 14px;
         }
 
         .summary-cover-preview {
             width: 100%;
-            height: 180px;
+            height: 170px;
             object-fit: cover;
             border: 1px solid var(--border-color);
             margin-bottom: 12px;
@@ -923,7 +925,7 @@
 
         .summary-specs-table td {
             padding: 5px 8px;
-            border: 1px solid #ffffff;
+            border: 1px solid #e5e5e5;
         }
 
         .summary-specs-table td.label-col {
@@ -935,13 +937,10 @@
             font-size: 10px;
         }
 
-        /* ------------------ FULLSCREEN DETAIL MODAL & SCROLLER ------------------ */
+        /* ------------------ FULLSCREEN DETAIL MODAL ------------------ */
         .fullscreen-modal-shade {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            inset: 0;
             background: rgba(0, 0, 0, 0.75);
             display: none;
             align-items: center;
@@ -980,7 +979,7 @@
         .gallery-viewport-box {
             position: relative;
             width: 100%;
-            height: 380px;
+            height: 360px;
             background: #f0f0f0;
             border: 1px solid var(--border-color);
             display: flex;
@@ -1011,10 +1010,6 @@
             justify-content: center;
             cursor: pointer;
             box-shadow: 2px 2px 0px #000000;
-        }
-
-        .gallery-nav-btn:hover {
-            background: var(--primary-light);
         }
 
         .gallery-thumbnails-strip {
@@ -1069,13 +1064,10 @@
             margin-top: 2px;
         }
 
-        /* ------------------ MINIMAL CENTERED AI LOADER ------------------ */
+        /* ------------------ AI LOADER & LEADS ------------------ */
         .ai-center-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            inset: 0;
             background: rgba(0, 0, 0, 0.4);
             display: none;
             align-items: center;
@@ -1093,33 +1085,6 @@
             gap: 12px;
         }
 
-        .ai-pulse-icon {
-            width: 24px;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1.5px solid var(--primary);
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 14px;
-            animation: pulseMini 0.8s ease-in-out infinite alternate;
-        }
-
-        @keyframes pulseMini {
-            0% { transform: scale(0.9); opacity: 0.7; }
-            100% { transform: scale(1.1); opacity: 1; }
-        }
-
-        .ai-center-text {
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: #000000;
-        }
-
-        /* ------------------ LEAD CRM TABLE ------------------ */
         .lead-card {
             background: #ffffff;
             border: 1px solid var(--border-color);
@@ -1139,41 +1104,8 @@
             padding-bottom: 6px;
         }
 
-        .lead-name {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .lead-time {
-            font-size: 9px;
-            font-weight: 600;
-            color: #666666;
-        }
-
-        /* ------------------ MODAL GENERIC ------------------ */
-        .modal-shade {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 1500;
-            padding: 14px;
-        }
-
-        .modal-body {
-            background: #ffffff;
-            border: 2px solid var(--border-color);
-            box-shadow: 5px 5px 0px var(--border-color);
-            width: 100%;
-            max-width: 440px;
-            padding: 16px;
-        }
+        .lead-name { font-size: 13px; font-weight: 700; color: var(--primary); }
+        .lead-time { font-size: 9px; font-weight: 600; color: #666666; }
 
         .empty-display-box {
             background: #ffffff;
@@ -1185,13 +1117,10 @@
             color: #666666;
         }
 
-        /* ------------------ INTERNAL BOXY DIALOG MODAL (ALERTS & CONFIRMS) ------------------ */
+        /* ------------------ INTERNAL DIALOG MODAL ------------------ */
         #internalDialogOverlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            inset: 0;
             background: rgba(0, 0, 0, 0.55);
             display: none;
             align-items: center;
@@ -1207,12 +1136,6 @@
             width: 100%;
             max-width: 380px;
             padding: 18px;
-            animation: dialogPop 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes dialogPop {
-            from { transform: scale(0.92); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
         }
 
         .dialog-title {
@@ -1250,37 +1173,29 @@
 </head>
 <body>
 
-    <!-- 1-Sec App Loading Splash Overlay with Pulsing Logo -->
-    <div id="appSplashLoader">
-        <div class="splash-logo-container">
-            <img src="https://i.postimg.cc/tJCdfc2T/BOXYARD.png" alt="BOXYARD">
-        </div>
-        <div class="splash-subtext"></div>
-    </div>
-
     <!-- Internal Centered Notification & Confirmation Dialog Modal -->
     <div id="internalDialogOverlay">
         <div class="dialog-card">
             <div class="dialog-title" id="internalDialogTitle">Notice</div>
-            <div class="dialog-message" id="internalDialogMessage">Action prompt details here.</div>
+            <div class="dialog-message" id="internalDialogMessage"></div>
             <div class="dialog-actions" id="internalDialogActions"></div>
         </div>
     </div>
 
-    <!-- 1-2s Realistic Random Upload Pipeline with Blurred Backdrop -->
+    <!-- Blurred Upload Pipeline -->
     <div class="blur-upload-backdrop" id="uploadPipelineOverlay">
         <div class="upload-spinner-box">
             <div class="boxy-rotating-spinner"></div>
             <div class="upload-status-heading" id="uploadHeadingText">Uploading Property Listing...</div>
-            <div class="upload-status-sub" id="uploadStepSubtext">Validating parameters & writing assets to database...</div>
+            <div class="upload-status-sub" id="uploadStepSubtext">Validating parameters &amp; syncing to Google Sheets...</div>
         </div>
     </div>
 
     <!-- Minimal Centered AI Generator Modal -->
     <div class="ai-center-overlay" id="aiModalLoader">
         <div class="ai-center-box">
-            <div class="ai-pulse-icon">✦</div>
-            <div class="ai-center-text">Compiling Accurate Overview...</div>
+            <div style="color:var(--primary); font-weight:700; font-size:16px;">✦</div>
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase;">Compiling Accurate Overview...</div>
         </div>
     </div>
 
@@ -1290,19 +1205,17 @@
             <img src="https://i.postimg.cc/tJCdfc2T/BOXYARD.png" alt="BOXYARD" class="brand-logo">
             <div class="brand-text-col">
                 <span class="brand-title">BOXYARD</span>
-                <span class="brand-subline">BUY • SELL • LEASE</span>
+                <span class="brand-subline">BUY &bull; SELL &bull; LEASE</span>
             </div>
         </div>
 
         <div class="header-actions">
-            <!-- Dedicated Post Property Button -->
             <button class="btn-boxy btn-boxy-primary" onclick="initiateNewListing()">
                 <span>+ Post Property</span>
                 <span class="badge-free">FREE</span>
             </button>
 
-            <!-- Compact Corner Profile Action Button -->
-            <button class="profile-corner-btn" onclick="switchTab('profile')" title="Profile Terminal">
+            <button class="profile-corner-btn" id="headerProfileBtn" onclick="switchTab('profile')" title="Profile / Login">
                 <svg viewBox="0 0 24 24">
                     <circle cx="12" cy="7" r="4"></circle>
                     <path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"></path>
@@ -1316,7 +1229,7 @@
         <button id="tab-dashboard" class="active" onclick="switchTab('dashboard')">Marketplace</button>
         <button id="tab-myprops" onclick="switchTab('myprops')">View Listings</button>
         <button id="tab-leads" onclick="switchTab('leads')">Opportunities (<span id="leadsBadgeCounter">0</span>)</button>
-        <button id="tab-calc" onclick="switchTab('calc')">EMI & Insights</button>
+        <button id="tab-calc" onclick="switchTab('calc')">EMI &amp; Insights</button>
     </nav>
 
     <div class="container">
@@ -1328,7 +1241,6 @@
                 <span class="meta-pill" id="totalListingsCounter">Loading...</span>
             </div>
 
-            <!-- Boxy Filter Toolbar with Searchable Inputs -->
             <div class="filter-panel">
                 <div class="filter-grid">
                     <div class="form-group" style="margin-bottom:0;">
@@ -1367,8 +1279,7 @@
             <div class="form-layout-box">
                 <form id="propertyPostForm" onsubmit="handleFormSubmission(event)">
                     <input type="hidden" id="editingPropertyId" value="">
-                    
-                    <!-- Required Name of Society / Project -->
+
                     <div class="form-group">
                         <label>Name of Society / Project / Tower *</label>
                         <input type="text" id="propSociety" class="searchable-input" placeholder="e.g. Lodha Park, Oberoi Sky City, Hiranandani Estate" required>
@@ -1427,7 +1338,6 @@
                         </div>
                     </div>
 
-                    <!-- Separate Parking: Number & Type -->
                     <div class="form-row-2">
                         <div class="form-group">
                             <label>No. of Car Parking</label>
@@ -1450,11 +1360,11 @@
                         </div>
                     </div>
 
-                    <!-- Extensive Indian Society Amenities Checklist -->
+                    <!-- Society Amenities Checklist -->
                     <div class="amenities-group-container">
-                        <div class="amenity-section-heading">Society Amenities & Infrastructure (Select All Applicable)</div>
-                        
-                        <div style="font-size:9px; font-weight:700; color:#444; margin-bottom:6px; text-transform:uppercase;">Club & Fitness</div>
+                        <div class="amenity-section-heading">Society Amenities &amp; Infrastructure (Select All Applicable)</div>
+
+                        <div style="font-size:9px; font-weight:700; color:#444; margin-bottom:6px; text-transform:uppercase;">Club &amp; Fitness</div>
                         <div class="amenities-checklist-grid">
                             <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="Modern Gymnasium"> Gymnasium</label>
                             <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="Swimming Pool"> Swimming Pool</label>
@@ -1464,18 +1374,18 @@
                             <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="Jogging Track"> Jogging Track</label>
                         </div>
 
-                        <div style="font-size:9px; font-weight:700; color:#444; margin-bottom:6px; text-transform:uppercase;">Utilities & Security</div>
+                        <div style="font-size:9px; font-weight:700; color:#444; margin-bottom:6px; text-transform:uppercase;">Utilities &amp; Security</div>
                         <div class="amenities-checklist-grid">
                             <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="24/7 Power Backup"> 24/7 Power Backup</label>
                             <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="High-Speed Elevators"> High-Speed Elevators</label>
-                            <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="CCTV Surveillance"> 24x7 CCTV & Security</label>
+                            <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="CCTV Surveillance"> 24x7 CCTV &amp; Security</label>
                             <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="Intercom Facility"> Intercom Facility</label>
                             <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="Fire Fighting System"> Fire Fighting System</label>
                             <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="Piped Gas Connection"> Piped Gas (IGL/MGL)</label>
                             <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="Municipal / 24x7 Water"> 24x7 Municipal Water</label>
                         </div>
 
-                        <div style="font-size:9px; font-weight:700; color:#444; margin-bottom:6px; text-transform:uppercase;">Lifestyle & Eco</div>
+                        <div style="font-size:9px; font-weight:700; color:#444; margin-bottom:6px; text-transform:uppercase;">Lifestyle &amp; Eco</div>
                         <div class="amenities-checklist-grid">
                             <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="Children's Play Area"> Children's Play Area</label>
                             <label class="amenity-checkbox-label"><input type="checkbox" name="amenityItem" value="Senior Citizen Deck"> Senior Citizen Deck</label>
@@ -1486,19 +1396,18 @@
                         </div>
                     </div>
 
-                    <!-- Images Upload and Tagging System (Max 8 Files, Optional) -->
+                    <!-- Optional Property Photos (Max 5) -->
                     <div class="form-group">
-                        <label>Property Photographs (Max 8 Images - Optional)</label>
+                        <label>Property Photographs (Max 5 Images - Optional)</label>
                         <div class="photo-upload-zone" onclick="document.getElementById('photoFileInput').click()">
                             <p style="font-size:11px; font-weight:700; text-transform:uppercase;">Click to Choose Photographs from Device</p>
-                            <p style="font-size:10px; color:#666; margin-top:3px;">Select up to 8 images. If skipped, the official placeholder will be displayed.</p>
+                            <p style="font-size:10px; color:#666; margin-top:3px;">Select up to 5 images. If skipped, the official placeholder will be displayed.</p>
                         </div>
                         <input type="file" id="photoFileInput" accept="image/*" multiple style="display:none;" onchange="handleDevicePhotoSelection(event)">
-                        
                         <div class="photo-grid-preview" id="photoTilesMatrix"></div>
                     </div>
 
-                    <!-- AI Listing Description & Strict Character Counter -->
+                    <!-- Description & AI Writeup -->
                     <div class="form-group">
                         <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:4px;">
                             <label style="margin-bottom:0;">Property Overview (100 - 2,000 Characters)</label>
@@ -1509,7 +1418,7 @@
                         <textarea id="propDescription" class="boxy-textarea" placeholder="Provide accurate details about the unit, society, connectivity, and viewing availability..." oninput="updateCharCounter(this)"></textarea>
                         <div class="desc-status-bar">
                             <span id="charCountLabel" class="char-counter invalid">0 / 100 Characters (Min 100 required)</span>
-                            <span style="font-size:9px; color:#666;">Plain & simple format for genuine buyers</span>
+                            <span style="font-size:9px; color:#666;">Plain &amp; simple format for genuine buyers</span>
                         </div>
                     </div>
 
@@ -1584,7 +1493,6 @@
                 </div>
             </div>
 
-            <!-- Indian Sub-Market Benchmarks -->
             <div class="form-layout-box">
                 <h3 style="font-size:13px; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:10px;">Locality Benchmark Values (2026 Rate Guide)</h3>
                 <div style="overflow-x:auto;">
@@ -1628,48 +1536,87 @@
             </div>
         </section>
 
-        <!-- ================= SECTION 6: PROFILE TERMINAL ================= -->
+        <!-- ================= SECTION 6: PROFILE & AUTH TERMINAL ================= -->
         <section id="sec-profile">
             <div class="section-header-box">
                 <h2>User Profile Terminal</h2>
-                <span class="meta-pill" id="terminalStatusPill">Active Device Session</span>
+                <span class="meta-pill" id="terminalStatusPill">Guest Session</span>
             </div>
 
-            <div class="form-layout-box" style="max-width:540px; margin:0 auto;">
+            <!-- LOGGED OUT: LOGIN / SIGNUP -->
+            <div class="form-layout-box" id="authBox" style="max-width:460px; margin:0 auto;">
+                <div class="auth-tabs">
+                    <button type="button" class="btn-boxy btn-boxy-primary" id="tabBtnLogin" onclick="setAuthMode('login')">Log In</button>
+                    <button type="button" class="btn-boxy" id="tabBtnSignup" onclick="setAuthMode('signup')">Sign Up</button>
+                </div>
+
+                <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                    <div class="form-group">
+                        <label id="authUserIdLabel">User ID / Username *</label>
+                        <input type="text" id="authUsername" class="searchable-input" placeholder="Choose unique User ID" required oninput="onSignupUserIdInput()">
+                        <div class="userid-status" id="userIdAvailabilityMsg"></div>
+                    </div>
+
+                    <div class="form-group" id="signupNameGroup" style="display:none;">
+                        <label>Full Name *</label>
+                        <input type="text" id="authName" class="searchable-input" placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <input type="password" id="authPassword" class="searchable-input" placeholder="Enter password" required>
+                    </div>
+
+                    <div class="form-group" id="signupContactGroup" style="display:none;">
+                        <label>Phone / Email *</label>
+                        <input type="text" id="authContact" class="searchable-input" placeholder="e.g. 9820000000 or email">
+                    </div>
+
+                    <button type="submit" class="btn-boxy btn-boxy-primary" id="authSubmitBtn" style="width:100%; padding:11px;">Log In</button>
+                </form>
+            </div>
+
+            <!-- LOGGED IN: PROFILE (User ID Locked, Name & Password Editable) -->
+            <div class="form-layout-box" id="profileEditorBox" style="max-width:540px; margin:0 auto; display:none;">
                 <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid #eee;">
                     <div style="width:48px; height:48px; border:1px solid #000; background:var(--primary-light); display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; color:var(--primary);">
                         <span id="profileInitialBadge">U</span>
                     </div>
                     <div>
-                        <div id="profileDisplayName" style="font-size:14px; font-weight:700;">Authenticated User</div>
-                        <div id="profilePhoneDisplay" style="font-size:11px; color:#666;">+91 98200 00000</div>
+                        <div id="profileDisplayName" style="font-size:14px; font-weight:700;">Member</div>
+                        <div id="profilePhoneDisplay" style="font-size:11px; color:#666;">User ID: --</div>
                     </div>
                 </div>
 
                 <div class="form-group">
+                    <label>User ID (Cannot Be Changed)</label>
+                    <input type="text" id="profInputUserId" class="searchable-input" readonly>
+                </div>
+
+                <div class="form-group">
                     <label>Account Owner Name</label>
-                    <input type="text" id="profInputName" class="searchable-input" value="Primary Member">
+                    <input type="text" id="profInputName" class="searchable-input" placeholder="Enter full name">
+                </div>
+
+                <div class="form-group">
+                    <label>New Password (Leave blank to keep current)</label>
+                    <input type="password" id="profInputNewPassword" class="searchable-input" placeholder="Enter new password">
                 </div>
 
                 <div class="form-group">
                     <label>WhatsApp / Phone Number</label>
-                    <input type="text" id="profInputPhone" class="searchable-input" value="9820000000">
-                </div>
-
-                <div class="form-group">
-                    <label>Default City</label>
-                    <input type="text" id="profInputCity" class="searchable-input" value="Mumbai">
+                    <input type="text" id="profInputPhone" class="searchable-input" placeholder="9820000000">
                 </div>
 
                 <div style="display:flex; gap:8px; margin-top:16px;">
-                    <button class="btn-boxy btn-boxy-primary" style="flex:1;" onclick="saveProfileConfiguration()">Save Profile Settings</button>
-                    <button class="btn-boxy" onclick="clearLocalDatabase()">Reset Profile</button>
+                    <button class="btn-boxy btn-boxy-primary" style="flex:1;" id="btnSaveProfile" onclick="saveProfileConfiguration()">Save Changes</button>
+                    <button class="btn-boxy btn-boxy-cancel" onclick="logoutUser()">Log Out</button>
                 </div>
             </div>
         </section>
     </div>
 
-    <!-- ================= FULLSCREEN PROPERTY DETAIL & GALLERY MODAL ================= -->
+    <!-- ================= FULLSCREEN PROPERTY DETAIL MODAL ================= -->
     <div class="fullscreen-modal-shade" id="fullscreenDetailModal">
         <div class="fullscreen-modal-content">
             <div class="fullscreen-modal-header">
@@ -1681,7 +1628,6 @@
             </div>
 
             <div class="fullscreen-scrollable-body">
-                <!-- Main Gallery Viewport with Navigation Buttons -->
                 <div class="gallery-viewport-box">
                     <button class="gallery-nav-btn" style="left:10px;" onclick="navigateGallery(-1)">❮</button>
                     <img id="fsMainImage" src="" alt="Property View">
@@ -1689,17 +1635,15 @@
                     <div id="fsImageTagPill" class="cover-tag-pill" style="bottom:10px; top:auto;">Living Room</div>
                 </div>
 
-                <!-- Scrollable Thumbnails Strip -->
                 <div class="gallery-thumbnails-strip" id="fsThumbnailsStrip"></div>
 
-                <!-- Key Metrics Grid -->
                 <div class="detail-full-grid">
                     <div class="detail-box-stat">
                         <div class="stat-label">All-Inclusive Price</div>
                         <div class="stat-value" id="fsPrice" style="color:var(--primary); font-size:16px;">₹ 0</div>
                     </div>
                     <div class="detail-box-stat">
-                        <div class="stat-label">Configuration & Type</div>
+                        <div class="stat-label">Configuration &amp; Type</div>
                         <div class="stat-value" id="fsBhkType">2 BHK Apartment</div>
                     </div>
                     <div class="detail-box-stat">
@@ -1711,7 +1655,7 @@
                         <div class="stat-value" id="fsParking">1 Car (Covered)</div>
                     </div>
                     <div class="detail-box-stat">
-                        <div class="stat-label">Floor & Facing</div>
+                        <div class="stat-label">Floor &amp; Facing</div>
                         <div class="stat-value" id="fsFloorFacing">10th • East</div>
                     </div>
                     <div class="detail-box-stat">
@@ -1721,12 +1665,12 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Property Description & Notes</label>
+                    <label>Property Description &amp; Notes</label>
                     <div id="fsDescription" style="background:#fcfcfc; border:1px solid #e0e0e0; padding:12px; font-size:12px; line-height:1.5;"></div>
                 </div>
 
                 <div class="form-group">
-                    <label>Society Amenities & Infrastructure</label>
+                    <label>Society Amenities &amp; Infrastructure</label>
                     <div class="card-amenities-tray" id="fsAmenitiesTray" style="gap:5px;"></div>
                 </div>
 
@@ -1747,31 +1691,15 @@
             </div>
 
             <img id="successCoverImg" class="summary-cover-preview" src="" alt="Cover Image">
-            
             <h3 id="successProjectTitle" style="font-size:14px; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:4px;">Project Name</h3>
             <div id="successLocalityLine" style="font-size:10px; font-weight:600; color:#555; text-transform:uppercase; margin-bottom:12px;">Locality, City</div>
 
             <table class="summary-specs-table">
-                <tr>
-                    <td class="label-col">Total Valuation</td>
-                    <td id="successPriceCell" style="font-weight:700; color:var(--primary);">₹ 0</td>
-                </tr>
-                <tr>
-                    <td class="label-col">Layout & Type</td>
-                    <td id="successBhkCell">2 BHK Apartment</td>
-                </tr>
-                <tr>
-                    <td class="label-col">RERA Carpet Area</td>
-                    <td id="successCarpetCell">0 Sq.Ft</td>
-                </tr>
-                <tr>
-                    <td class="label-col">Reserved Parking</td>
-                    <td id="successParkingCell">1 Car</td>
-                </tr>
-                <tr>
-                    <td class="label-col">Amenities Selected</td>
-                    <td id="successAmenitiesCell">0 Amenities</td>
-                </tr>
+                <tr><td class="label-col">Total Valuation</td><td id="successPriceCell" style="font-weight:700; color:var(--primary);">₹ 0</td></tr>
+                <tr><td class="label-col">Layout &amp; Type</td><td id="successBhkCell">2 BHK Apartment</td></tr>
+                <tr><td class="label-col">RERA Carpet Area</td><td id="successCarpetCell">0 Sq.Ft</td></tr>
+                <tr><td class="label-col">Reserved Parking</td><td id="successParkingCell">1 Car</td></tr>
+                <tr><td class="label-col">Amenities Selected</td><td id="successAmenitiesCell">0 Amenities</td></tr>
             </table>
 
             <div style="display:flex; gap:8px;">
@@ -1786,9 +1714,10 @@
         <div class="modal-body">
             <h3 style="font-size:13px; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:6px;">Contact Property Owner</h3>
             <p id="modalPropTitle" style="font-size:10px; font-weight:600; margin-bottom:10px; color:#555;">Inquiry Reference Unit</p>
-            
+
             <form onsubmit="submitBuyerInquiry(event)">
                 <input type="hidden" id="modalPropId">
+                <input type="hidden" id="modalOwnerId">
                 <div class="form-group">
                     <label>Your Full Name</label>
                     <input type="text" id="modalBuyerName" class="searchable-input" placeholder="e.g. Rahul Sharma" required>
@@ -1809,172 +1738,283 @@
         </div>
     </div>
 
-    <!-- ================= JAVASCRIPT APPLICATION CORE ================= -->
+    <!-- ================= JAVASCRIPT CORE ================= -->
     <script>
-        /* ---------------- DATA STORAGE & INITIAL SEED ---------------- */
-        const CURRENT_USER_ID = "BY_OWNER_101";
+        const API_URL = "https://script.google.com/macros/s/AKfycbxGaZiRdwzsVRQXtbmPYB3aewm-JKAl7nnhPuJS3GYf3FGrZHkpAde7M4imJetm5VNQ/exec";
+        const IMGBB_KEY = "604b32bc71900c732957e84990c88bc6";
         const FALLBACK_NO_IMAGE_URL = "https://t4.ftcdn.net/jpg/07/91/22/59/360_F_791225927_caRPPH99D6D1iFonkCRmCGzkJPf36QDw.jpg";
 
-        const DEFAULT_PROPERTIES = [
-            {
-                id: "BY-MUM-881",
-                ownerId: CURRENT_USER_ID,
-                society: "Oberoi Sky City",
-                title: "2 BHK Luxury High-Floor Residence",
-                txType: "For Sale",
-                propType: "Apartment",
-                bhk: "2 BHK",
-                city: "Mumbai",
-                locality: "Andheri West",
-                price: 24500000,
-                carpetArea: 780,
-                superArea: 1120,
-                facing: "East (Vastu Compliant)",
-                possession: "Ready to Move (OC Received)",
-                parkingCount: "1 Car",
-                parkingType: "Covered Basement",
-                floor: "18th of 26 Floors",
-                rera: "P51800028911",
-                amenities: ["Modern Gymnasium", "Swimming Pool", "Clubhouse", "24/7 Power Backup", "High-Speed Elevators", "CCTV Surveillance", "Piped Gas Connection"],
-                images: [
-                    { url: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&auto=format&fit=crop&q=80", tag: "Living Room", isCover: true },
-                    { url: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&auto=format&fit=crop&q=80", tag: "Master Bedroom", isCover: false },
-                    { url: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800&auto=format&fit=crop&q=80", tag: "Kitchen", isCover: false }
-                ],
-                description: "Spacious East facing 2 BHK ready to move apartment at Oberoi Sky City, Andheri West. Comes with 780 sq.ft RERA carpet area, open views, 1 Car Covered Basement parking, and complete OC. Immediate possession.",
-                timestamp: Date.now() - 86400000
-            },
-            {
-                id: "BY-BLR-402",
-                ownerId: "BY_EXT_999",
-                society: "Prestige Shantiniketan",
-                title: "3 BHK Premium Gated Community Apartment",
-                txType: "For Sale",
-                propType: "Apartment",
-                bhk: "3 BHK",
-                city: "Bengaluru",
-                locality: "Whitefield",
-                price: 13500000,
-                carpetArea: 1320,
-                superArea: 1840,
-                facing: "North-East (Ishanya)",
-                possession: "Under Construction (Slab Stage)",
-                parkingCount: "2 Cars",
-                parkingType: "Covered Stilt",
-                floor: "6th of 14 Floors",
-                rera: "PRM/KA/RERA/1251/446/PR/190521",
-                amenities: ["Clubhouse", "Swimming Pool", "Badminton Court", "Children's Play Area", "Rainwater Harvesting", "EV Car Charging"],
-                images: [
-                    { url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop&q=80", tag: "Living Room", isCover: true },
-                    { url: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&auto=format&fit=crop&q=80", tag: "Exterior Building", isCover: false }
-                ],
-                description: "Well planned 3 BHK flat in Prestige Shantiniketan at Whitefield. 1,320 sq.ft carpet area with North-East entrance, 2 Cars Covered Stilt parking, clubhouse, and swimming pool. Possession scheduled for late 2027.",
-                timestamp: Date.now() - 172800000
-            },
-            {
-                id: "BY-MUM-512",
-                ownerId: "BY_EXT_888",
-                society: "Bandra Sea Pearl",
-                title: "1 BHK Compact Smart Home",
-                txType: "For Rent",
-                propType: "Apartment",
-                bhk: "1 BHK",
-                city: "Mumbai",
-                locality: "Bandra West",
-                price: 65000,
-                carpetArea: 440,
-                superArea: 600,
-                facing: "West",
-                possession: "Ready to Move (OC Received)",
-                parkingCount: "None / Zero",
-                parkingType: "None / No Parking",
-                floor: "3rd of 7 Floors",
-                rera: "NA",
-                amenities: ["High-Speed Elevators", "CCTV Surveillance", "Municipal / 24x7 Water"],
-                images: [
-                    { url: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop&q=80", tag: "Living Room", isCover: true }
-                ],
-                description: "Charming 1 BHK flat in Bandra Sea Pearl available for rent on 3rd floor in prime Bandra West location. 440 sq.ft carpet with semi-furnished kitchen and cupboards. Walking distance to railway station.",
-                timestamp: Date.now() - 250000000
-            }
-        ];
-
-        const DEFAULT_LEADS = [
-            {
-                leadId: "LD-901",
-                propId: "BY-MUM-881",
-                propTitle: "Oberoi Sky City - 2 BHK (Andheri West)",
-                buyerName: "Karan Singhania",
-                buyerPhone: "9820145890",
-                buyerNote: "Looking to inspect this Saturday with family. Bank loan pre-approved.",
-                timestamp: Date.now() - 14400000
-            }
-        ];
-
-        let propertyStore = JSON.parse(localStorage.getItem('by_properties')) || DEFAULT_PROPERTIES;
-        let leadsStore = JSON.parse(localStorage.getItem('by_leads')) || DEFAULT_LEADS;
+        let currentUser = JSON.parse(localStorage.getItem('by_user_session') || 'null');
+        let propertyStore = [];
+        let leadsStore = [];
         let uploadedPhotoBuffer = [];
+        let authMode = 'login';
+        let userIdCheckTimer = null;
+        let isUserIdAvailable = true;
 
-        /* ---------------- INTERNAL CENTERED MODAL DIALOG ENGINE ---------------- */
+        /* ---------------- INTERNAL DIALOGS ---------------- */
         function showInternalAlert(message, title = "Notification", callback = null) {
             const overlay = document.getElementById('internalDialogOverlay');
             document.getElementById('internalDialogTitle').innerText = title;
             document.getElementById('internalDialogMessage').innerText = message;
-            
             const actions = document.getElementById('internalDialogActions');
-            actions.innerHTML = `
-                <button class="btn-boxy btn-boxy-primary" id="dialogBtnOk">OKAY</button>
-            `;
-
+            actions.innerHTML = `<button class="btn-boxy btn-boxy-primary" id="dialogBtnOk">OKAY</button>`;
             document.getElementById('dialogBtnOk').onclick = () => {
                 overlay.style.display = 'none';
                 if (callback) callback();
             };
-
             overlay.style.display = 'flex';
         }
 
-        function showInternalConfirm(message, title = "Confirm Action", onConfirm = null, onCancel = null) {
+        function showInternalConfirm(message, title = "Confirm Action", onConfirm = null) {
             const overlay = document.getElementById('internalDialogOverlay');
             document.getElementById('internalDialogTitle').innerText = title;
             document.getElementById('internalDialogMessage').innerText = message;
-
             const actions = document.getElementById('internalDialogActions');
             actions.innerHTML = `
                 <button class="btn-boxy btn-boxy-cancel" id="dialogBtnCancel">Cancel</button>
                 <button class="btn-boxy btn-boxy-primary" id="dialogBtnSubmit">Proceed</button>
             `;
-
-            document.getElementById('dialogBtnCancel').onclick = () => {
-                overlay.style.display = 'none';
-                if (onCancel) onCancel();
-            };
-
+            document.getElementById('dialogBtnCancel').onclick = () => { overlay.style.display = 'none'; };
             document.getElementById('dialogBtnSubmit').onclick = () => {
                 overlay.style.display = 'none';
                 if (onConfirm) onConfirm();
             };
-
             overlay.style.display = 'flex';
         }
 
-        /* ---------------- 1-SECOND PULSE ANIMATION ON APP LOAD ---------------- */
-        window.addEventListener('DOMContentLoaded', () => {
-            setTimeout(() => {
-                const splash = document.getElementById('appSplashLoader');
-                if (splash) {
-                    splash.style.opacity = '0';
-                    setTimeout(() => { splash.style.display = 'none'; }, 300);
-                }
-            }, 1000);
+        async function apiRequest(payload) {
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            });
+            return await res.json();
+        }
 
+        /* ---------------- SKELETON SHIMMER ---------------- */
+        function renderSkeletonCards(containerId, count = 3) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            let html = '';
+            for (let i = 0; i < count; i++) {
+                html += `
+                    <div class="skel-card">
+                        <div class="skel skel-img"></div>
+                        <div class="skel-body">
+                            <div class="skel skel-line lg"></div>
+                            <div class="skel skel-line md"></div>
+                            <div class="skel skel-line sm"></div>
+                            <div class="skel-btns">
+                                <div class="skel skel-btn"></div>
+                                <div class="skel skel-btn"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            el.innerHTML = html;
+        }
+
+        /* ---------------- INIT ---------------- */
+        window.addEventListener('DOMContentLoaded', () => {
             initSearchableControls();
-            renderMarketplaceListings();
-            renderUserOwnedListings();
-            renderLeadsPipeline();
+            refreshAuthUI();
+            loadPropertiesFromSheet();
+            if (currentUser) loadLeadsFromSheet();
             recalculateEMI();
-            updateLeadsBadge();
         });
+
+        /* ---------------- AUTH & BACKGROUND USER ID CHECK ---------------- */
+        function setAuthMode(mode) {
+            authMode = mode;
+            const isSignup = mode === 'signup';
+            document.getElementById('tabBtnLogin').className = isSignup ? 'btn-boxy' : 'btn-boxy btn-boxy-primary';
+            document.getElementById('tabBtnSignup').className = isSignup ? 'btn-boxy btn-boxy-primary' : 'btn-boxy';
+            document.getElementById('signupNameGroup').style.display = isSignup ? 'block' : 'none';
+            document.getElementById('signupContactGroup').style.display = isSignup ? 'block' : 'none';
+            document.getElementById('authName').required = isSignup;
+            document.getElementById('authContact').required = isSignup;
+            document.getElementById('authSubmitBtn').innerText = isSignup ? 'Create Account' : 'Log In';
+            document.getElementById('userIdAvailabilityMsg').innerText = '';
+            document.getElementById('userIdAvailabilityMsg').className = 'userid-status';
+            isUserIdAvailable = true;
+            document.getElementById('authSubmitBtn').disabled = false;
+        }
+
+        function onSignupUserIdInput() {
+            if (authMode !== 'signup') return;
+            const msgEl = document.getElementById('userIdAvailabilityMsg');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const val = document.getElementById('authUsername').value.trim().toLowerCase();
+
+            clearTimeout(userIdCheckTimer);
+            if (!val) {
+                msgEl.innerText = '';
+                msgEl.className = 'userid-status';
+                submitBtn.disabled = false;
+                return;
+            }
+            if (val.length < 3) {
+                msgEl.innerText = 'User ID must be at least 3 characters.';
+                msgEl.className = 'userid-status taken';
+                isUserIdAvailable = false;
+                submitBtn.disabled = true;
+                return;
+            }
+
+            msgEl.innerText = 'Checking User ID availability...';
+            msgEl.className = 'userid-status checking';
+            submitBtn.disabled = true;
+
+            userIdCheckTimer = setTimeout(async () => {
+                try {
+                    const res = await apiRequest({ action: 'checkUsername', username: val });
+                    if (res.available === false || res.exists === true) {
+                        msgEl.innerText = '✕ This User ID is already taken. Try another.';
+                        msgEl.className = 'userid-status taken';
+                        isUserIdAvailable = false;
+                        submitBtn.disabled = true;
+                    } else {
+                        msgEl.innerText = '✓ User ID is available!';
+                        msgEl.className = 'userid-status ok';
+                        isUserIdAvailable = true;
+                        submitBtn.disabled = false;
+                    }
+                } catch (err) {
+                    // Fail open cleanly so signup can still validate server-side
+                    msgEl.innerText = 'Could not verify live; will check on submit.';
+                    msgEl.className = 'userid-status checking';
+                    isUserIdAvailable = true;
+                    submitBtn.disabled = false;
+                }
+            }, 450);
+        }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            const username = document.getElementById('authUsername').value.trim();
+            const password = document.getElementById('authPassword').value;
+            const name = document.getElementById('authName').value.trim();
+            const contact = document.getElementById('authContact').value.trim();
+
+            if (authMode === 'signup' && !isUserIdAvailable) {
+                showInternalAlert('Please choose an available User ID before signing up.', 'User ID Unavailable');
+                return;
+            }
+
+            const btn = document.getElementById('authSubmitBtn');
+            btn.disabled = true;
+            btn.innerText = authMode === 'signup' ? 'Creating Account...' : 'Logging In...';
+
+            try {
+                const payload = authMode === 'signup'
+                    ? { action: 'registerUser', name, username, password, contact }
+                    : { action: 'loginUser', username, password };
+
+                const res = await apiRequest(payload);
+                if (res.status === 'success') {
+                    currentUser = {
+                        userId: res.userId,
+                        username: res.username || username,
+                        name: res.name || name || username,
+                        contact: res.contact || contact || ''
+                    };
+                    localStorage.setItem('by_user_session', JSON.stringify(currentUser));
+                    document.getElementById('authForm').reset();
+                    document.getElementById('userIdAvailabilityMsg').innerText = '';
+                    refreshAuthUI();
+                    loadLeadsFromSheet();
+                    showInternalAlert(res.message || `Welcome, ${currentUser.name}!`, 'Success', () => switchTab('dashboard'));
+                } else {
+                    showInternalAlert(res.message || 'Authentication failed.', 'Access Denied');
+                }
+            } catch (err) {
+                showInternalAlert('Unable to reach server. Please check your connection.', 'Network Error');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = authMode === 'signup' ? 'Create Account' : 'Log In';
+            }
+        }
+
+        function refreshAuthUI() {
+            const pBtn = document.getElementById('headerProfileBtn');
+            const statusPill = document.getElementById('terminalStatusPill');
+
+            if (currentUser) {
+                const initial = (currentUser.name || currentUser.username || 'U').charAt(0).toUpperCase();
+                pBtn.innerHTML = `<span style="width:22px;height:22px;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;">${initial}</span>`;
+                pBtn.title = `Welcome, ${currentUser.name}`;
+                statusPill.innerText = `Welcome, ${currentUser.name}`;
+
+                document.getElementById('authBox').style.display = 'none';
+                document.getElementById('profileEditorBox').style.display = 'block';
+                document.getElementById('profileInitialBadge').innerText = initial;
+                document.getElementById('profileDisplayName').innerText = currentUser.name;
+                document.getElementById('profilePhoneDisplay').innerText = `User ID: ${currentUser.userId}`;
+                document.getElementById('profInputUserId').value = currentUser.userId;
+                document.getElementById('profInputName').value = currentUser.name;
+                document.getElementById('profInputNewPassword').value = '';
+                document.getElementById('profInputPhone').value = currentUser.contact || '';
+            } else {
+                pBtn.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"></circle><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"></path></svg>`;
+                pBtn.title = 'Login / Signup';
+                statusPill.innerText = 'Guest Session';
+
+                document.getElementById('authBox').style.display = 'block';
+                document.getElementById('profileEditorBox').style.display = 'none';
+            }
+        }
+
+        async function saveProfileConfiguration() {
+            if (!currentUser) return;
+            const newName = document.getElementById('profInputName').value.trim();
+            const newPassword = document.getElementById('profInputNewPassword').value;
+            const newContact = document.getElementById('profInputPhone').value.trim();
+
+            if (!newName) {
+                showInternalAlert('Account Owner Name cannot be empty.', 'Validation');
+                return;
+            }
+
+            const btn = document.getElementById('btnSaveProfile');
+            btn.disabled = true;
+            btn.innerText = 'Saving...';
+
+            try {
+                const res = await apiRequest({
+                    action: 'updateProfile',
+                    userId: currentUser.userId,
+                    name: newName,
+                    password: newPassword,
+                    contact: newContact
+                });
+                currentUser.name = newName;
+                currentUser.contact = newContact;
+                localStorage.setItem('by_user_session', JSON.stringify(currentUser));
+                refreshAuthUI();
+                showInternalAlert(res.status === 'success' ? (res.message || 'Profile updated successfully.') : 'Profile saved locally. Ensure updateProfile is deployed in Code.gs for sheet sync.', 'Profile Saved');
+            } catch (err) {
+                currentUser.name = newName;
+                currentUser.contact = newContact;
+                localStorage.setItem('by_user_session', JSON.stringify(currentUser));
+                refreshAuthUI();
+                showInternalAlert('Profile updated on this device.', 'Profile Saved');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Save Changes';
+            }
+        }
+
+        function logoutUser() {
+            showInternalConfirm('Log out of your BOXYARD session?', 'Confirm Log Out', () => {
+                currentUser = null;
+                leadsStore = [];
+                localStorage.removeItem('by_user_session');
+                refreshAuthUI();
+                updateLeadsBadge();
+                switchTab('dashboard');
+            });
+        }
 
         /* ---------------- SEARCHABLE TYPEAHEAD ENGINE ---------------- */
         class SearchableTypeahead {
@@ -2005,9 +2045,7 @@
                 this.input.addEventListener('input', (e) => this.filterOptions(e.target.value));
 
                 document.addEventListener('click', (e) => {
-                    if (!this.container.contains(e.target)) {
-                        this.closeDropdown();
-                    }
+                    if (!this.container.contains(e.target)) this.closeDropdown();
                 });
             }
 
@@ -2016,20 +2054,16 @@
                 this.tray.style.display = 'block';
             }
 
-            closeDropdown() {
-                this.tray.style.display = 'none';
-            }
+            closeDropdown() { this.tray.style.display = 'none'; }
 
             filterOptions(query = '') {
                 const q = query.toLowerCase().trim();
                 const matched = this.options.filter(item => item.toLowerCase().includes(q));
-                
                 this.tray.innerHTML = '';
                 if (matched.length === 0) {
                     this.tray.innerHTML = `<div class="dropdown-item-row" style="color:#888;">No matching options</div>`;
                     return;
                 }
-
                 matched.forEach(item => {
                     const row = document.createElement('div');
                     row.className = 'dropdown-item-row';
@@ -2044,82 +2078,41 @@
                 });
             }
 
-            getValue() {
-                return this.input ? this.input.value.trim() : this.selectedValue;
-            }
-
+            getValue() { return this.input ? this.input.value.trim() : this.selectedValue; }
             setValue(val) {
                 this.selectedValue = val || "";
                 if (this.input) this.input.value = val || "";
             }
         }
 
-        /* ---------------- CONTROLLERS & DROPDOWNS SETUP ---------------- */
         let filterCity, filterBhk, filterTx, filterBudget;
         let formTx, formProp, formBhk, formCity, formFacing, formPossession, formParkingCount, formParkingType;
 
         function initSearchableControls() {
-            // Marketplace Filters (Preset with Defaults)
             filterCity = new SearchableTypeahead('filterCityContainer', ['All Cities', 'Mumbai', 'Bengaluru', 'Delhi NCR', 'Pune', 'Hyderabad'], {
-                initialValue: 'All Cities',
-                placeholder: 'Filter City',
-                onChange: () => renderMarketplaceListings()
+                initialValue: 'All Cities', placeholder: 'Filter City', onChange: () => renderMarketplaceListings()
             });
-
-            filterBhk = new SearchableTypeahead('filterBhkContainer', ['All BHKs', '1 BHK', '2 BHK', '3 BHK', '4+ BHK'], {
-                initialValue: 'All BHKs',
-                placeholder: 'Filter BHK',
-                onChange: () => renderMarketplaceListings()
+            filterBhk = new SearchableTypeahead('filterBhkContainer', ['All BHKs', '1 RK', '1 BHK', '2 BHK', '3 BHK', '4 BHK', '5+ BHK / NA'], {
+                initialValue: 'All BHKs', placeholder: 'Filter BHK', onChange: () => renderMarketplaceListings()
             });
-
-            filterTx = new SearchableTypeahead('filterTxContainer', ['All Properties', 'For Sale', 'For Rent'], {
-                initialValue: 'All Properties',
-                placeholder: 'Filter Transaction',
-                onChange: () => renderMarketplaceListings()
+            filterTx = new SearchableTypeahead('filterTxContainer', ['All Properties', 'For Sale', 'For Rent', 'Commercial Lease'], {
+                initialValue: 'All Properties', placeholder: 'Filter Transaction', onChange: () => renderMarketplaceListings()
             });
-
             filterBudget = new SearchableTypeahead('filterBudgetContainer', ['Any Budget', '₹ 50 Lakh', '₹ 1 Crore', '₹ 2 Crore', '₹ 5 Crore', '₹ 10+ Crore'], {
-                initialValue: 'Any Budget',
-                placeholder: 'Filter Budget',
-                onChange: () => renderMarketplaceListings()
+                initialValue: 'Any Budget', placeholder: 'Filter Budget', onChange: () => renderMarketplaceListings()
             });
 
-            // Post Property Form Dropdowns - ALL EMPTY BY DEFAULT
-            formTx = new SearchableTypeahead('fieldTxType', ['For Sale', 'For Rent', 'Commercial Lease'], { 
-                initialValue: '',
-                placeholder: 'Choose Transaction...' 
-            });
-            formProp = new SearchableTypeahead('fieldPropType', ['Apartment', 'Independent Villa', 'Penthouse', 'Plot / Land', 'Commercial Office'], { 
-                initialValue: '',
-                placeholder: 'Choose Type...' 
-            });
-            formBhk = new SearchableTypeahead('fieldBhk', ['1 RK', '1 BHK', '2 BHK', '3 BHK', '4 BHK', '5+ BHK / NA'], { 
-                initialValue: '',
-                placeholder: 'Choose BHK...' 
-            });
-            formCity = new SearchableTypeahead('fieldCity', ['Mumbai', 'Bengaluru', 'Delhi NCR', 'Pune', 'Hyderabad', 'Chennai', 'Kolkata'], { 
-                initialValue: '',
-                placeholder: 'Choose City...' 
-            });
-            formFacing = new SearchableTypeahead('fieldFacing', ['East (Vastu Compliant)', 'North-East (Ishanya)', 'North', 'West', 'South', 'Don\'t Know'], { 
-                initialValue: '',
-                placeholder: 'Choose Facing...' 
-            });
-            formPossession = new SearchableTypeahead('fieldPossession', ['Ready to Move (OC Received)', 'Under Construction (Slab Stage)', 'Under Construction (Finishing)', 'Launch Phase'], { 
-                initialValue: '',
-                placeholder: 'Choose Possession...' 
-            });
-            formParkingCount = new SearchableTypeahead('fieldParkingCount', ['None / Zero', '1 Car', '2 Cars', '3 Cars', '4+ Cars'], { 
-                initialValue: '',
-                placeholder: 'Number of Cars...' 
-            });
-            formParkingType = new SearchableTypeahead('fieldParkingType', ['Covered Basement', 'Covered Stilt', 'Open Surface', 'Mechanical / Puzzle Tower', 'Stack Parking', 'None / No Parking'], { 
-                initialValue: '',
-                placeholder: 'Parking Arrangement...' 
-            });
+            formTx = new SearchableTypeahead('fieldTxType', ['For Sale', 'For Rent', 'Commercial Lease'], { initialValue: '', placeholder: 'Choose Transaction...' });
+            formProp = new SearchableTypeahead('fieldPropType', ['Apartment', 'Independent Villa', 'Penthouse', 'Plot / Land', 'Commercial Office'], { initialValue: '', placeholder: 'Choose Type...' });
+            formBhk = new SearchableTypeahead('fieldBhk', ['1 RK', '1 BHK', '2 BHK', '3 BHK', '4 BHK', '5+ BHK / NA'], { initialValue: '', placeholder: 'Choose BHK...' });
+            formCity = new SearchableTypeahead('fieldCity', ['Mumbai', 'Bengaluru', 'Delhi NCR', 'Pune', 'Hyderabad', 'Chennai', 'Kolkata'], { initialValue: '', placeholder: 'Choose City...' });
+            formFacing = new SearchableTypeahead('fieldFacing', ['East (Vastu Compliant)', 'North-East (Ishanya)', 'North', 'West', 'South', "Don't Know"], { initialValue: '', placeholder: 'Choose Facing...' });
+            formPossession = new SearchableTypeahead('fieldPossession', ['Ready to Move (OC Received)', 'Under Construction (Slab Stage)', 'Under Construction (Finishing)', 'Launch Phase'], { initialValue: '', placeholder: 'Choose Possession...' });
+            formParkingCount = new SearchableTypeahead('fieldParkingCount', ['None / Zero', '1 Car', '2 Cars', '3 Cars', '4+ Cars'], { initialValue: '', placeholder: 'Number of Cars...' });
+            formParkingType = new SearchableTypeahead('fieldParkingType', ['Covered Basement', 'Covered Stilt', 'Open Surface', 'Mechanical / Puzzle Tower', 'Stack Parking', 'None / No Parking'], { initialValue: '', placeholder: 'Parking Arrangement...' });
         }
 
-        /* ---------------- CURRENCY FORMATTERS & WORD CALCULATORS ---------------- */
+        /* ---------------- CURRENCY FORMATTERS ---------------- */
         function formatIndianCurrencyString(num) {
             if (!num || isNaN(num)) return "0";
             return Number(num).toLocaleString('en-IN');
@@ -2133,43 +2126,36 @@
                 return;
             }
             elem.value = Number(digits).toLocaleString('en-IN');
-            document.getElementById('priceWordDisplay').innerText = convertAmountToIndianWords(Number(digits));
+            if (elem.id === 'propPriceRaw') {
+                document.getElementById('priceWordDisplay').innerText = convertAmountToIndianWords(Number(digits));
+            }
         }
 
         function convertAmountToIndianWords(amount) {
             if (!amount || amount === 0) return "";
-            if (amount >= 10000000) {
-                const cr = (amount / 10000000).toFixed(2);
-                return `(₹ ${cr} Crore)`;
-            } else if (amount >= 100000) {
-                const lk = (amount / 100000).toFixed(2);
-                return `(₹ ${lk} Lakh)`;
-            } else if (amount >= 1000) {
-                const th = (amount / 1000).toFixed(1);
-                return `(₹ ${th} Thousand)`;
-            }
+            if (amount >= 10000000) return `(₹ ${(amount / 10000000).toFixed(2)} Crore)`;
+            if (amount >= 100000) return `(₹ ${(amount / 100000).toFixed(2)} Lakh)`;
+            if (amount >= 1000) return `(₹ ${(amount / 1000).toFixed(1)} Thousand)`;
             return `(₹ ${amount})`;
         }
 
-        /* ---------------- PHOTO ENGINE (MAX 8 LOCAL IMAGES) ---------------- */
+        /* ---------------- PHOTOS (OPTIONAL, MAX 5) ---------------- */
         function handleDevicePhotoSelection(e) {
             const files = Array.from(e.target.files);
             if (!files.length) return;
-
-            if (uploadedPhotoBuffer.length + files.length > 8) {
-                showInternalAlert("A maximum of 8 photographs is allowed per listing.", "Upload Limit Reached");
+            if (uploadedPhotoBuffer.length + files.length > 5) {
+                showInternalAlert("A maximum of 5 photographs is allowed per listing.", "Upload Limit Reached");
                 return;
             }
-
             files.forEach(file => {
                 const reader = new FileReader();
                 reader.onload = (event) => {
-                    const isFirst = uploadedPhotoBuffer.length === 0;
                     uploadedPhotoBuffer.push({
+                        file: file,
                         url: event.target.result,
                         tag: "Living Room",
                         customTag: "",
-                        isCover: isFirst
+                        isCover: uploadedPhotoBuffer.length === 0
                     });
                     renderPhotoTiles();
                 };
@@ -2181,14 +2167,11 @@
         function renderPhotoTiles() {
             const container = document.getElementById('photoTilesMatrix');
             container.innerHTML = '';
-
             uploadedPhotoBuffer.forEach((photo, index) => {
                 const tile = document.createElement('div');
                 tile.className = 'photo-tile';
-
                 const isCoverClass = photo.isCover ? 'active-cover' : '';
                 const isCustomTag = photo.tag === 'Others';
-
                 tile.innerHTML = `
                     <img src="${photo.url}" alt="Property Asset" onerror="this.src='${FALLBACK_NO_IMAGE_URL}'">
                     ${photo.isCover ? '<div class="cover-badge-selected">★ COVER PIC</div>' : ''}
@@ -2211,29 +2194,25 @@
             });
         }
 
-        function updatePhotoTag(index, tagVal) {
-            uploadedPhotoBuffer[index].tag = tagVal;
+        function updatePhotoTag(i, val) { uploadedPhotoBuffer[i].tag = val; renderPhotoTiles(); }
+        function updatePhotoCustomTag(i, val) { uploadedPhotoBuffer[i].customTag = val; }
+        function setCoverPic(i) { uploadedPhotoBuffer.forEach((p, idx) => p.isCover = (idx === i)); renderPhotoTiles(); }
+        function removePhoto(i) {
+            uploadedPhotoBuffer.splice(i, 1);
+            if (uploadedPhotoBuffer.length > 0 && !uploadedPhotoBuffer.some(p => p.isCover)) uploadedPhotoBuffer[0].isCover = true;
             renderPhotoTiles();
         }
 
-        function updatePhotoCustomTag(index, customText) {
-            uploadedPhotoBuffer[index].customTag = customText;
+        async function uploadFileToImgBB(file) {
+            const fd = new FormData();
+            fd.append("image", file);
+            const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, { method: "POST", body: fd });
+            const json = await res.json();
+            if (!json.success) throw new Error("Image upload failed");
+            return json.data.url;
         }
 
-        function setCoverPic(index) {
-            uploadedPhotoBuffer.forEach((p, i) => p.isCover = (i === index));
-            renderPhotoTiles();
-        }
-
-        function removePhoto(index) {
-            uploadedPhotoBuffer.splice(index, 1);
-            if (uploadedPhotoBuffer.length > 0 && !uploadedPhotoBuffer.some(p => p.isCover)) {
-                uploadedPhotoBuffer[0].isCover = true;
-            }
-            renderPhotoTiles();
-        }
-
-        /* ---------------- ACCURATE AI WRITER WITH EXTENDED AMENITIES & SOCIETY ---------------- */
+        /* ---------------- AI DESCRIPTION GENERATOR ---------------- */
         function generateCleanAIDescription() {
             const society = document.getElementById('propSociety').value.trim();
             const bhk = formBhk ? formBhk.getValue() : "";
@@ -2250,7 +2229,6 @@
             const possession = formPossession ? formPossession.getValue() : "";
             const rera = document.getElementById('propRera').value.trim();
             const rawPrice = document.getElementById('propPriceRaw').value.trim();
-
             const checkedAmenities = Array.from(document.querySelectorAll('input[name="amenityItem"]:checked')).map(el => el.value);
 
             if (!locality && !city && !society) {
@@ -2260,65 +2238,38 @@
 
             const loader = document.getElementById('aiModalLoader');
             loader.style.display = 'flex';
-
             setTimeout(() => {
                 let sentences = [];
-
-                let placeString = "";
-                if (society && locality && city) placeString = `at ${society}, ${locality}, ${city}`;
-                else if (society && locality) placeString = `at ${society}, ${locality}`;
-                else if (locality && city) placeString = `in ${locality}, ${city}`;
-                else if (city) placeString = `in ${city}`;
-
-                sentences.push(`${bhk || ''} ${propType} available ${txType.toLowerCase()} ${placeString}.`.trim());
-
+                let placeString = society && locality && city ? `at ${society}, ${locality}, ${city}`
+                    : society && locality ? `at ${society}, ${locality}`
+                    : locality && city ? `in ${locality}, ${city}`
+                    : city ? `in ${city}` : `at ${society}`;
+                sentences.push(`${bhk || ''} ${propType || 'Property'} available ${(txType || 'For Sale').toLowerCase()} ${placeString}.`.trim());
                 let areaParts = [];
                 if (carpet) areaParts.push(`${carpet} sq.ft RERA carpet area`);
                 if (superArea) areaParts.push(`${superArea} sq.ft built-up area`);
-                if (areaParts.length > 0) {
-                    sentences.push(`The property offers ${areaParts.join(' and ')}.`);
-                }
-
+                if (areaParts.length) sentences.push(`The property offers ${areaParts.join(' and ')}.`);
                 let layoutParts = [];
                 if (floor) layoutParts.push(`located on the ${floor}`);
                 if (facing && !facing.includes("Don't Know")) layoutParts.push(`${facing} orientation`);
-                if (layoutParts.length > 0) {
-                    sentences.push(`It is ${layoutParts.join(' with ')}.`);
+                if (layoutParts.length) sentences.push(`It is ${layoutParts.join(' with ')}.`);
+                if (pCount && !pCount.includes("None")) {
+                    sentences.push(`Includes ${pCount}${pType && !pType.includes("None") ? ' (' + pType + ')' : ''} reserved parking.`);
                 }
-
-                if (pCount && !pCount.includes("None") && pType && !pType.includes("None")) {
-                    sentences.push(`Includes ${pCount} (${pType}) reserved parking.`);
-                } else if (pCount && !pCount.includes("None")) {
-                    sentences.push(`Includes ${pCount} reserved parking.`);
-                }
-
-                if (possession) {
-                    sentences.push(`Possession status is ${possession.toLowerCase()}.`);
-                }
-
-                if (checkedAmenities.length > 0) {
-                    sentences.push(`Project features include ${checkedAmenities.slice(0, 5).join(', ')}.`);
-                }
-
+                if (possession) sentences.push(`Possession status is ${possession.toLowerCase()}.`);
+                if (checkedAmenities.length) sentences.push(`Project features include ${checkedAmenities.slice(0, 5).join(', ')}.`);
                 if (rawPrice) {
                     const priceDigits = Number(rawPrice.replace(/[^0-9]/g, ''));
-                    const wordVal = convertAmountToIndianWords(priceDigits);
-                    sentences.push(`Asking price is ₹ ${rawPrice} ${wordVal}.`);
+                    sentences.push(`Asking price is ₹ ${rawPrice} ${convertAmountToIndianWords(priceDigits)}.`);
                 }
-
-                if (rera && rera.toUpperCase() !== 'NA') {
-                    sentences.push(`RERA ID: ${rera}.`);
-                }
-
+                if (rera && rera.toUpperCase() !== 'NA') sentences.push(`RERA ID: ${rera}.`);
                 sentences.push("Clean documentation and ready for inspection.");
 
-                const finalCleanWriteup = sentences.join(' ');
                 const descBox = document.getElementById('propDescription');
-                descBox.value = finalCleanWriteup;
+                descBox.value = sentences.join(' ');
                 updateCharCounter(descBox);
-
                 loader.style.display = 'none';
-            }, 900);
+            }, 600);
         }
 
         function updateCharCounter(elem) {
@@ -2336,71 +2287,79 @@
             }
         }
 
-        /* ---------------- EDIT MODE ENGINE ---------------- */
-        function initiateNewListing() {
-            cancelEditingState();
-            switchTab('post');
-        }
-
-        function startEditingProperty(propId) {
-            const p = propertyStore.find(item => item.id === propId);
-            if (!p) return;
-
-            // Set Editing Mode Flags
-            document.getElementById('editingPropertyId').value = p.id;
-            document.getElementById('formHeaderTitle').innerText = "Edit Listing Details";
-            document.getElementById('formEditBadge').style.display = "inline-block";
-            document.getElementById('formEditBadge').innerText = `Editing ID: ${p.id}`;
-            document.getElementById('formHeaderSub').innerText = "Modify parameters and save directly";
-            document.getElementById('formSubmitBtn').innerText = "Save Listing Changes";
-
-            // Pre-fill text inputs
-            document.getElementById('propSociety').value = p.society || "";
-            document.getElementById('propLocality').value = p.locality || "";
-            document.getElementById('propPriceRaw').value = p.price ? Number(p.price).toLocaleString('en-IN') : "";
-            document.getElementById('priceWordDisplay').innerText = convertAmountToIndianWords(p.price);
-            document.getElementById('propCarpetArea').value = p.carpetArea || "";
-            document.getElementById('propSuperArea').value = p.superArea || "";
-            document.getElementById('propFloor').value = p.floor || "";
-            document.getElementById('propRera').value = (p.rera && p.rera !== 'NA') ? p.rera : "";
-            document.getElementById('propDescription').value = p.description || "";
-            updateCharCounter(document.getElementById('propDescription'));
-
-            // Pre-fill Dropdowns
-            formTx.setValue(p.txType || "For Sale");
-            formProp.setValue(p.propType || "Apartment");
-            formBhk.setValue(p.bhk || "2 BHK");
-            formCity.setValue(p.city || "Mumbai");
-            formFacing.setValue(p.facing || "East (Vastu Compliant)");
-            formPossession.setValue(p.possession || "Ready to Move (OC Received)");
-            formParkingCount.setValue(p.parkingCount || "1 Car");
-            formParkingType.setValue(p.parkingType || "Covered Basement");
-
-            // Pre-fill Amenities Checkboxes
-            const allBoxes = document.querySelectorAll('input[name="amenityItem"]');
-            allBoxes.forEach(chk => {
-                chk.checked = (p.amenities && p.amenities.includes(chk.value));
-            });
-
-            // Pre-fill Photos Buffer (Filter out fallback placeholder if set)
-            if (p.images && p.images.length > 0 && p.images[0].url !== FALLBACK_NO_IMAGE_URL) {
-                uploadedPhotoBuffer = JSON.parse(JSON.stringify(p.images));
-            } else {
-                uploadedPhotoBuffer = [];
+        /* ---------------- LOAD PROPERTIES FROM GOOGLE SHEETS ---------------- */
+        async function loadPropertiesFromSheet() {
+            renderSkeletonCards('marketplaceGrid', 3);
+            document.getElementById('totalListingsCounter').innerText = 'Syncing...';
+            try {
+                const res = await apiRequest({ action: 'fetchProperties' });
+                if (res.status === 'success' && Array.isArray(res.data)) {
+                    propertyStore = res.data.map(row => normalizeProperty(row));
+                } else {
+                    propertyStore = [];
+                }
+            } catch (err) {
+                propertyStore = [];
             }
-            renderPhotoTiles();
-
-            switchTab('post');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderMarketplaceListings();
+            renderUserOwnedListings();
         }
 
-        function cancelEditingState() {
+        function normalizeProperty(r) {
+            const imgs = Array.isArray(r.images) ? r.images.filter(Boolean) : [];
+            const imageObjs = imgs.length > 0
+                ? imgs.map((u, idx) => typeof u === 'string' ? { url: u, tag: idx === 0 ? 'Living Room' : 'Photo ' + (idx + 1), isCover: idx === 0 } : u)
+                : [{ url: FALLBACK_NO_IMAGE_URL, tag: 'No Image Available', isCover: true }];
+
+            const bhk = r.bhk || '2 BHK';
+            const propType = r.propertyType || r.propType || 'Apartment';
+            const locality = r.locality || '';
+            const city = r.city || '';
+            const society = r.society || locality || 'Exclusive Society';
+
+            return {
+                id: r.propertyId || r.id || 'PROP',
+                ownerId: r.ownerId || '',
+                ownerName: r.ownerName || 'Owner',
+                society: society,
+                title: r.title || `${bhk} ${propType}`,
+                txType: r.transactionType || r.txType || 'For Sale',
+                propType: propType,
+                bhk: bhk,
+                city: city,
+                locality: locality,
+                price: Number(r.price) || 0,
+                carpetArea: Number(r.carpetArea || r.area) || 0,
+                superArea: Number(r.superArea) || 0,
+                facing: r.facing || '',
+                possession: r.possession || '',
+                parkingCount: r.parkingCount || '',
+                parkingType: r.parkingType || '',
+                floor: r.floor || '',
+                rera: r.rera || 'NA',
+                amenities: Array.isArray(r.amenities) ? r.amenities : [],
+                images: imageObjs,
+                description: r.description || `Direct owner ${bhk} ${propType.toLowerCase()} in ${locality}, ${city} available ${(r.transactionType || 'For Sale').toLowerCase()} with zero brokerage.`,
+                timestamp: r.createdAt ? new Date(r.createdAt).getTime() : Date.now()
+            };
+        }
+
+        /* ---------------- POST / EDIT LISTING ---------------- */
+        function initiateNewListing() {
+            if (!currentUser) {
+                showInternalAlert('Please log in or sign up before posting a property.', 'Login Required', () => switchTab('profile'));
+                return;
+            }
+            cancelEditingState(false);
+            switchTab('post');
+        }
+
+        function cancelEditingState(goDashboard = true) {
             document.getElementById('editingPropertyId').value = "";
             document.getElementById('formHeaderTitle').innerText = "List Property Free";
             document.getElementById('formEditBadge').style.display = "none";
             document.getElementById('formHeaderSub').innerText = "Direct Owner Listing";
             document.getElementById('formSubmitBtn').innerText = "Publish Property Listing";
-
             document.getElementById('propertyPostForm').reset();
             document.getElementById('priceWordDisplay').innerText = '';
             document.getElementById('charCountLabel').className = 'char-counter invalid';
@@ -2408,117 +2367,107 @@
             uploadedPhotoBuffer = [];
             renderPhotoTiles();
             initSearchableControls();
-            switchTab('dashboard');
+            if (goDashboard) switchTab('dashboard');
         }
 
-        /* ---------------- FORM SUBMISSION & RANDOM 1-2S BLUR PIPELINE ---------------- */
-        function handleFormSubmission(e) {
+        async function handleFormSubmission(e) {
             e.preventDefault();
+            if (!currentUser) {
+                showInternalAlert('Please log in to publish a listing.', 'Login Required', () => switchTab('profile'));
+                return;
+            }
 
             const societyName = document.getElementById('propSociety').value.trim();
-            if (!societyName) {
-                showInternalAlert("Please specify the Name of the Society or Project.", "Field Required");
-                return;
-            }
+            if (!societyName) return showInternalAlert('Please specify the Name of the Society or Project.', 'Field Required');
 
             const descText = document.getElementById('propDescription').value.trim();
-            if (descText.length < 100) {
-                showInternalAlert("Please provide at least 100 characters in the property description.", "Description Too Brief");
-                return;
-            }
+            if (descText.length < 100) return showInternalAlert('Please provide at least 100 characters in the property description.', 'Description Too Brief');
 
             const rawPrice = document.getElementById('propPriceRaw').value.replace(/[^0-9]/g, '');
-            if (!rawPrice || Number(rawPrice) <= 0) {
-                showInternalAlert("Please enter a valid property price value.", "Price Invalid");
-                return;
-            }
+            if (!rawPrice || Number(rawPrice) <= 0) return showInternalAlert('Please enter a valid property price value.', 'Price Invalid');
 
-            // Fallback Image handling if no pictures uploaded
-            const imagesToSave = uploadedPhotoBuffer.length > 0 ? uploadedPhotoBuffer : [
-                { url: FALLBACK_NO_IMAGE_URL, tag: "No Image Available", isCover: true }
-            ];
-
-            const selectedAmenities = Array.from(document.querySelectorAll('input[name="amenityItem"]:checked')).map(el => el.value);
-            const editingId = document.getElementById('editingPropertyId').value.trim();
-            const isEditing = Boolean(editingId);
-
-            const propertyId = isEditing ? editingId : `BY-IND-${Math.floor(100 + Math.random() * 900)}`;
-
-            const compiledProperty = {
-                id: propertyId,
-                ownerId: CURRENT_USER_ID,
-                society: societyName,
-                title: `${formBhk.getValue() || 'Apartment'} (${societyName})`,
-                txType: formTx.getValue() || "For Sale",
-                propType: formProp.getValue() || "Apartment",
-                bhk: formBhk.getValue() || "2 BHK",
-                city: formCity.getValue() || "Mumbai",
-                locality: document.getElementById('propLocality').value.trim(),
-                price: Number(rawPrice),
-                carpetArea: Number(document.getElementById('propCarpetArea').value) || 0,
-                superArea: Number(document.getElementById('propSuperArea').value) || 0,
-                facing: formFacing.getValue() || "East",
-                possession: formPossession.getValue() || "Ready to Move",
-                parkingCount: formParkingCount.getValue() || "1 Car",
-                parkingType: formParkingType.getValue() || "Covered",
-                floor: document.getElementById('propFloor').value.trim() || "Mid Floor",
-                rera: document.getElementById('propRera').value.trim() || "NA",
-                amenities: selectedAmenities,
-                images: imagesToSave,
-                description: descText,
-                timestamp: isEditing ? (propertyStore.find(p => p.id === editingId)?.timestamp || Date.now()) : Date.now()
-            };
-
-            // Setup blurred upload overlay with random 1000ms - 2000ms duration
             const blurOverlay = document.getElementById('uploadPipelineOverlay');
-            document.getElementById('uploadHeadingText').innerText = isEditing ? "Saving Changes..." : "Uploading Property Listing...";
-            document.getElementById('uploadStepSubtext').innerText = isEditing ? "Syncing updated property specifications..." : "Validating parameters & writing assets to database...";
+            document.getElementById('uploadHeadingText').innerText = "Publishing Property Listing...";
             blurOverlay.style.display = 'flex';
 
-            const randomDelay = Math.floor(1000 + Math.random() * 1000);
-
-            setTimeout(() => {
-                if (isEditing) {
-                    const idx = propertyStore.findIndex(p => p.id === editingId);
-                    if (idx !== -1) propertyStore[idx] = compiledProperty;
-                } else {
-                    propertyStore.unshift(compiledProperty);
+            try {
+                // Upload optional photos (up to 5). If none, automatically use placeholder URL.
+                let hostedUrls = [];
+                if (uploadedPhotoBuffer.length > 0) {
+                    for (let i = 0; i < uploadedPhotoBuffer.length; i++) {
+                        document.getElementById('uploadStepSubtext').innerText = `Uploading photo ${i + 1} of ${uploadedPhotoBuffer.length}...`;
+                        const item = uploadedPhotoBuffer[i];
+                        if (item.file) {
+                            hostedUrls.push(await uploadFileToImgBB(item.file));
+                        } else if (item.url && item.url.startsWith('http')) {
+                            hostedUrls.push(item.url);
+                        }
+                    }
+                }
+                if (hostedUrls.length === 0) {
+                    hostedUrls = [FALLBACK_NO_IMAGE_URL];
                 }
 
-                localStorage.setItem('by_properties', JSON.stringify(propertyStore));
+                document.getElementById('uploadStepSubtext').innerText = "Saving listing to Google Sheets...";
+
+                const selectedAmenities = Array.from(document.querySelectorAll('input[name="amenityItem"]:checked')).map(el => el.value);
+                const payload = {
+                    action: 'postProperty',
+                    userId: currentUser.userId,
+                    ownerName: currentUser.name || currentUser.username,
+                    society: societyName,
+                    propertyType: formProp.getValue() || 'Apartment',
+                    bhk: formBhk.getValue() || '2 BHK',
+                    transactionType: formTx.getValue() || 'For Sale',
+                    city: formCity.getValue() || 'Mumbai',
+                    locality: document.getElementById('propLocality').value.trim(),
+                    price: Number(rawPrice),
+                    area: Number(document.getElementById('propCarpetArea').value) || 0,
+                    carpetArea: Number(document.getElementById('propCarpetArea').value) || 0,
+                    superArea: Number(document.getElementById('propSuperArea').value) || 0,
+                    facing: formFacing.getValue() || '',
+                    possession: formPossession.getValue() || '',
+                    parkingCount: formParkingCount.getValue() || '',
+                    parkingType: formParkingType.getValue() || '',
+                    floor: document.getElementById('propFloor').value.trim() || '',
+                    rera: document.getElementById('propRera').value.trim() || 'NA',
+                    amenities: selectedAmenities,
+                    description: descText,
+                    images: hostedUrls
+                };
+
+                const res = await apiRequest(payload);
+                if (res.status === 'success') {
+                    const localProp = normalizeProperty({
+                        ...payload,
+                        propertyId: res.propertyId || 'PROP',
+                        createdAt: new Date().toISOString()
+                    });
+                    propertyStore.unshift(localProp);
+                    displaySuccessSummary(localProp);
+                    cancelEditingState(false);
+                    renderMarketplaceListings();
+                    renderUserOwnedListings();
+                } else {
+                    showInternalAlert(res.message || 'Could not publish listing.', 'Error');
+                }
+            } catch (err) {
+                showInternalAlert('Upload failed. Please check your internet connection and try again.', 'Upload Error');
+            } finally {
                 blurOverlay.style.display = 'none';
-
-                // Display success summary
-                displaySuccessSummary(compiledProperty, isEditing);
-
-                // Reset form state
-                document.getElementById('editingPropertyId').value = "";
-                document.getElementById('formHeaderTitle').innerText = "List Property Free";
-                document.getElementById('formEditBadge').style.display = "none";
-                document.getElementById('formHeaderSub').innerText = "Direct Owner Listing";
-                document.getElementById('formSubmitBtn').innerText = "Publish Property Listing";
-                document.getElementById('propertyPostForm').reset();
-                document.getElementById('priceWordDisplay').innerText = '';
-                uploadedPhotoBuffer = [];
-                renderPhotoTiles();
-                initSearchableControls();
-                renderMarketplaceListings();
-                renderUserOwnedListings();
-            }, randomDelay);
+            }
         }
 
-        function displaySuccessSummary(prop, wasEdited = false) {
+        function displaySuccessSummary(prop) {
             const cover = prop.images.find(img => img.isCover) || prop.images[0];
-            document.getElementById('successBadgeTitle').innerText = wasEdited ? "Listing Updated Successfully!" : "Listing Uploaded Successfully!";
             document.getElementById('successCoverImg').src = cover.url;
             document.getElementById('successProjectTitle').innerText = `${prop.society} (${prop.bhk})`;
             document.getElementById('successLocalityLine').innerText = `${prop.locality}, ${prop.city} • ${prop.txType}`;
             document.getElementById('successPriceCell').innerText = `₹ ${formatIndianCurrencyString(prop.price)} ${convertAmountToIndianWords(prop.price)}`;
             document.getElementById('successBhkCell').innerText = `${prop.bhk} ${prop.propType}`;
             document.getElementById('successCarpetCell').innerText = `${prop.carpetArea || '--'} Sq.Ft`;
-            document.getElementById('successParkingCell').innerText = `${prop.parkingCount} (${prop.parkingType})`;
+            document.getElementById('successParkingCell').innerText = `${prop.parkingCount || 'None'} ${prop.parkingType ? '(' + prop.parkingType + ')' : ''}`;
             document.getElementById('successAmenitiesCell').innerText = `${prop.amenities.length} Amenities Selected`;
-
             document.getElementById('postSuccessModal').style.display = 'flex';
         }
 
@@ -2527,7 +2476,7 @@
             switchTab(targetTab);
         }
 
-        /* ---------------- MARKETPLACE RENDERING & FULLSCREEN LAUNCH ---------------- */
+        /* ---------------- MARKETPLACE RENDERING ---------------- */
         function renderMarketplaceListings() {
             const grid = document.getElementById('marketplaceGrid');
             grid.innerHTML = '';
@@ -2551,22 +2500,18 @@
             document.getElementById('totalListingsCounter').innerText = `${filtered.length} Properties Available`;
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-display-box" style="grid-column:1/-1;">No properties match the chosen filter configuration. Try adjusting filters.</div>`;
+                grid.innerHTML = `<div class="empty-display-box" style="grid-column:1/-1;">No properties available matching your filters.</div>`;
                 return;
             }
 
             filtered.forEach(p => {
                 const cover = p.images.find(img => img.isCover) || p.images[0] || { url: FALLBACK_NO_IMAGE_URL, tag: 'Property' };
                 const ratePerSqFt = p.carpetArea > 0 ? `₹ ${Math.round(p.price / p.carpetArea).toLocaleString('en-IN')}/sq.ft` : '';
-
-                let parkingLabel = '';
-                if (p.parkingCount && !p.parkingCount.includes("None")) {
-                    parkingLabel = `${p.parkingCount} (${p.parkingType || 'Covered'})`;
-                }
+                const parkingLabel = (p.parkingCount && !p.parkingCount.includes("None")) ? `${p.parkingCount} (${p.parkingType || 'Covered'})` : '';
 
                 let amenitiesHTML = '';
                 if (p.amenities && p.amenities.length > 0) {
-                    amenitiesHTML = `<div class="card-amenities-tray">` + 
+                    amenitiesHTML = `<div class="card-amenities-tray">` +
                         p.amenities.slice(0, 4).map(a => `<span class="amenity-chip">✓ ${a}</span>`).join('') +
                         (p.amenities.length > 4 ? `<span class="amenity-chip">+${p.amenities.length - 4} More</span>` : '') +
                         `</div>`;
@@ -2574,10 +2519,7 @@
 
                 const card = document.createElement('div');
                 card.className = 'prop-card';
-                card.onclick = (e) => {
-                    if (e.target.closest('button')) return;
-                    openFullscreenModal(p.id);
-                };
+                card.onclick = (e) => { if (!e.target.closest('button')) openFullscreenModal(p.id); };
 
                 card.innerHTML = `
                     <div class="card-cover-box">
@@ -2594,21 +2536,17 @@
                             <div class="card-project-name">${p.society || 'Exclusive Society'}</div>
                             <div class="card-title">${p.title}</div>
                             <div class="card-loc">${p.locality}, ${p.city} • ${p.txType}</div>
-                            
                             <div class="card-spec-tags">
                                 ${p.carpetArea ? `<span class="spec-tag">${p.carpetArea} Sq.Ft Carpet</span>` : ''}
                                 ${p.floor ? `<span class="spec-tag">${p.floor}</span>` : ''}
                                 ${p.facing ? `<span class="spec-tag">${p.facing.split(' ')[0]} Facing</span>` : ''}
                                 ${parkingLabel ? `<span class="spec-tag">${parkingLabel}</span>` : ''}
                             </div>
-
                             ${amenitiesHTML}
-                            
                             <p style="font-size:11px; color:#444; margin-bottom:8px; line-height:1.4;">
                                 ${p.description.length > 120 ? p.description.substring(0, 120) + '...' : p.description}
                             </p>
                         </div>
-
                         <div class="card-actions-bar">
                             <button class="btn-boxy btn-boxy-primary" style="flex:1;" onclick="openFullscreenModal('${p.id}')">View Details</button>
                             <button class="btn-boxy" onclick="sharePropertyWhatsApp('${escape(p.society || p.title)}', '${p.price}', '${p.locality}')">WhatsApp</button>
@@ -2627,28 +2565,24 @@
             renderMarketplaceListings();
         }
 
-        /* ---------------- VIEW LISTINGS (WITH IN-PLACE EDIT ACTION) ---------------- */
+        /* ---------------- VIEW LISTINGS ---------------- */
         function renderUserOwnedListings() {
             const grid = document.getElementById('myPropsGrid');
             grid.innerHTML = '';
-
-            const userProps = propertyStore.filter(p => p.ownerId === CURRENT_USER_ID);
+            if (!currentUser) {
+                grid.innerHTML = `<div class="empty-display-box" style="grid-column:1/-1;">Please log in to view your listings.<br><br><button class="btn-boxy btn-boxy-primary" onclick="switchTab('profile')">Log In / Sign Up</button></div>`;
+                return;
+            }
+            const userProps = propertyStore.filter(p => p.ownerId === currentUser.userId);
             if (userProps.length === 0) {
                 grid.innerHTML = `<div class="empty-display-box" style="grid-column:1/-1;">You have no active listings published yet.</div>`;
                 return;
             }
-
             userProps.forEach(p => {
                 const cover = p.images.find(img => img.isCover) || p.images[0] || { url: FALLBACK_NO_IMAGE_URL, tag: 'Property' };
-                const associatedLeads = leadsStore.filter(l => l.propId === p.id).length;
-
+                const associatedLeads = leadsStore.filter(l => l.propertyId === p.id).length;
                 const card = document.createElement('div');
                 card.className = 'prop-card';
-                card.onclick = (e) => {
-                    if (e.target.closest('button')) return;
-                    openFullscreenModal(p.id);
-                };
-
                 card.innerHTML = `
                     <div class="card-cover-box" style="height:140px;">
                         <img src="${cover.url}" alt="${p.title}" onerror="this.src='${FALLBACK_NO_IMAGE_URL}'">
@@ -2657,17 +2591,13 @@
                     <div class="card-content">
                         <div>
                             <div class="card-price">₹ ${formatIndianCurrencyString(p.price)}</div>
-                            <div class="card-project-name">${p.society || 'My Property'}</div>
+                            <div class="card-project-name">${p.society}</div>
                             <div class="card-title">${p.title}</div>
                             <div class="card-loc">${p.locality}, ${p.city}</div>
-                            <div style="font-size:10px; font-weight:700; color:var(--primary); margin-top:4px;">
-                                Total Inquiries: ${associatedLeads} Active
-                            </div>
+                            <div style="font-size:10px; font-weight:700; color:var(--primary); margin-top:4px;">Total Inquiries: ${associatedLeads} Active</div>
                         </div>
-                        <div class="card-actions-bar" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px;">
-                            <button class="btn-boxy btn-boxy-primary" onclick="openFullscreenModal('${p.id}')">View</button>
-                            <button class="btn-boxy" style="color:var(--primary);" onclick="startEditingProperty('${p.id}')">Edit</button>
-                            <button class="btn-boxy" style="color:#d32f2f;" onclick="deleteProperty('${p.id}')">Delete</button>
+                        <div class="card-actions-bar">
+                            <button class="btn-boxy btn-boxy-primary" style="flex:1;" onclick="openFullscreenModal('${p.id}')">View Details</button>
                         </div>
                     </div>
                 `;
@@ -2675,21 +2605,7 @@
             });
         }
 
-        function deleteProperty(id) {
-            showInternalConfirm(
-                `Are you sure you want to permanently remove property listing ${id}? This action cannot be undone.`,
-                "Delete Property Listing",
-                () => {
-                    propertyStore = propertyStore.filter(p => p.id !== id);
-                    localStorage.setItem('by_properties', JSON.stringify(propertyStore));
-                    renderMarketplaceListings();
-                    renderUserOwnedListings();
-                    showInternalAlert(`Property ${id} has been permanently removed.`, "Listing Removed");
-                }
-            );
-        }
-
-        /* ---------------- FULLSCREEN MODAL & SCROLLABLE GALLERY ENGINE ---------------- */
+        /* ---------------- FULLSCREEN MODAL & GALLERY ---------------- */
         let activeGalleryImages = [];
         let activeGalleryIndex = 0;
 
@@ -2702,12 +2618,11 @@
             document.getElementById('fsPrice').innerText = `₹ ${formatIndianCurrencyString(p.price)} ${convertAmountToIndianWords(p.price)}`;
             document.getElementById('fsBhkType').innerText = `${p.bhk} • ${p.propType}`;
             document.getElementById('fsCarpet').innerText = p.carpetArea ? `${p.carpetArea} Sq.Ft (RERA)` : 'N/A';
-            document.getElementById('fsParking').innerText = `${p.parkingCount || 'None'} (${p.parkingType || 'Standard'})`;
+            document.getElementById('fsParking').innerText = `${p.parkingCount || 'None'} ${p.parkingType ? '(' + p.parkingType + ')' : ''}`;
             document.getElementById('fsFloorFacing').innerText = `${p.floor || 'Mid Floor'} • ${p.facing || 'East'}`;
             document.getElementById('fsRera').innerText = p.rera && p.rera !== 'NA' ? p.rera : 'Verified Direct';
             document.getElementById('fsDescription').innerText = p.description;
 
-            // Amenities
             const amTray = document.getElementById('fsAmenitiesTray');
             amTray.innerHTML = '';
             if (p.amenities && p.amenities.length > 0) {
@@ -2723,23 +2638,18 @@
                 amTray.innerHTML = '<span style="font-size:11px; color:#777;">Standard Society Amenities Included</span>';
             }
 
-            // Setup Gallery & Thumbnails (with Fallback)
-            activeGalleryImages = (p.images && p.images.length > 0) ? p.images : [
-                { url: FALLBACK_NO_IMAGE_URL, tag: "No Image Available" }
-            ];
+            activeGalleryImages = (p.images && p.images.length > 0) ? p.images : [{ url: FALLBACK_NO_IMAGE_URL, tag: "No Image Available" }];
             activeGalleryIndex = 0;
             renderGalleryViewport();
             renderThumbnailsStrip();
 
-            // Setup Contact & WhatsApp Actions
             document.getElementById('fsContactBtn').onclick = () => {
                 closeFullscreenModal();
-                openInquiryModal(p.id, escape(p.society || p.title));
+                openInquiryModal(p.id, p.ownerId, escape(p.society || p.title));
             };
             document.getElementById('fsWhatsAppBtn').onclick = () => {
                 sharePropertyWhatsApp(escape(p.society || p.title), p.price, p.locality);
             };
-
             document.getElementById('fullscreenDetailModal').style.display = 'flex';
         }
 
@@ -2759,149 +2669,110 @@
                 thumb.className = `gallery-thumb-item ${idx === activeGalleryIndex ? 'active-thumb' : ''}`;
                 thumb.src = img.url;
                 thumb.onerror = () => { thumb.src = FALLBACK_NO_IMAGE_URL; };
-                thumb.onclick = () => {
-                    activeGalleryIndex = idx;
-                    renderGalleryViewport();
-                    renderThumbnailsStrip();
-                };
+                thumb.onclick = () => { activeGalleryIndex = idx; renderGalleryViewport(); renderThumbnailsStrip(); };
                 strip.appendChild(thumb);
             });
         }
 
         function navigateGallery(direction) {
-            activeGalleryIndex += direction;
-            if (activeGalleryIndex < 0) activeGalleryIndex = activeGalleryImages.length - 1;
-            if (activeGalleryIndex >= activeGalleryImages.length) activeGalleryIndex = 0;
+            activeGalleryIndex = (activeGalleryIndex + direction + activeGalleryImages.length) % activeGalleryImages.length;
             renderGalleryViewport();
             renderThumbnailsStrip();
         }
 
-        function closeFullscreenModal() {
-            document.getElementById('fullscreenDetailModal').style.display = 'none';
+        function closeFullscreenModal() { document.getElementById('fullscreenDetailModal').style.display = 'none'; }
+
+        /* ---------------- LEADS ---------------- */
+        async function loadLeadsFromSheet() {
+            const container = document.getElementById('leadsContainer');
+            if (!currentUser) {
+                container.innerHTML = `<div class="empty-display-box">Please log in to view your buyer opportunities.<br><br><button class="btn-boxy btn-boxy-primary" onclick="switchTab('profile')">Log In / Sign Up</button></div>`;
+                updateLeadsBadge();
+                return;
+            }
+            try {
+                const res = await apiRequest({ action: 'fetchLeads', ownerId: currentUser.userId });
+                leadsStore = (res.status === 'success' && Array.isArray(res.data)) ? res.data : [];
+            } catch (err) {
+                leadsStore = [];
+            }
+            renderLeadsPipeline();
+            updateLeadsBadge();
         }
 
-        /* ---------------- OPPORTUNITIES CRM & EXCEL (.CSV) DOWNLOAD ---------------- */
         function renderLeadsPipeline() {
             const container = document.getElementById('leadsContainer');
             container.innerHTML = '';
-
-            if (leadsStore.length === 0) {
+            if (!leadsStore.length) {
                 container.innerHTML = `<div class="empty-display-box">No buyer opportunities or enquiries recorded yet.</div>`;
                 return;
             }
-
             leadsStore.forEach(lead => {
-                const timeAgo = formatTimeAgo(lead.timestamp);
                 const card = document.createElement('div');
                 card.className = 'lead-card';
+                const contact = lead.buyerContact || '';
                 card.innerHTML = `
                     <div class="lead-header">
                         <div>
-                            <span class="lead-name">${lead.buyerName}</span>
-                            <span style="font-size:10px; color:#555; margin-left:6px;">• +91 ${lead.buyerPhone}</span>
+                            <span class="lead-name">${lead.buyerName || 'Buyer'}</span>
+                            <span style="font-size:10px; color:#555; margin-left:6px;">• ${contact}</span>
                         </div>
-                        <span class="lead-time">${timeAgo}</span>
+                        <span class="lead-time">${lead.createdAt ? new Date(lead.createdAt).toLocaleDateString('en-IN') : ''}</span>
                     </div>
-                    <div style="font-size:11px; font-weight:700; color:#222;">Listing: ${lead.propTitle}</div>
-                    <div style="font-size:11px; color:#444; background:#f9f9f9; padding:6px; border:1px solid #eee;">
-                        "${lead.buyerNote || 'Interested in scheduling a site visit.'}"
-                    </div>
-                    <div style="display:flex; gap:6px; margin-top:4px;">
-                        <button class="btn-boxy btn-boxy-primary" onclick="window.open('https://wa.me/91${lead.buyerPhone}?text=Hi%20${encodeURIComponent(lead.buyerName)},%20thank%20you%20for%20enquiring%20about%20my%20property%20on%20BOXYARD.', '_blank')">Reply via WhatsApp</button>
-                        <button class="btn-boxy" onclick="window.location.href='tel:+91${lead.buyerPhone}'">Call Buyer</button>
-                    </div>
+                    <div style="font-size:11px; font-weight:700; color:#222;">Property ID: ${lead.propertyId}</div>
+                    <div style="font-size:11px; color:#444; background:#f9f9f9; padding:6px; border:1px solid #eee;">"${lead.message || 'Interested in scheduling a site visit.'}"</div>
                 `;
                 container.appendChild(card);
             });
         }
 
-        function exportOpportunitiesToExcel() {
-            if (!leadsStore || leadsStore.length === 0) {
-                showInternalAlert("No opportunity records found to export.", "Export Notice");
+        function updateLeadsBadge() { document.getElementById('leadsBadgeCounter').innerText = leadsStore.length; }
+
+        function openInquiryModal(propId, ownerId, titleEscaped) {
+            if (!currentUser) {
+                showInternalAlert('Please log in to contact the property owner.', 'Login Required', () => switchTab('profile'));
                 return;
             }
-
-            let csvContent = "data:text/csv;charset=utf-8,";
-            csvContent += "Lead ID,Property ID,Property Title,Buyer Name,Buyer Phone,Buyer Message,Timestamp,Date (IST)\r\n";
-
-            leadsStore.forEach(l => {
-                const dateStr = new Date(l.timestamp).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
-                const cleanTitle = `"${(l.propTitle || '').replace(/"/g, '""')}"`;
-                const cleanNote = `"${(l.buyerNote || '').replace(/"/g, '""')}"`;
-                const cleanName = `"${(l.buyerName || '').replace(/"/g, '""')}"`;
-
-                const row = [
-                    l.leadId,
-                    l.propId,
-                    cleanTitle,
-                    cleanName,
-                    `'${l.buyerPhone}`,
-                    cleanNote,
-                    l.timestamp,
-                    `"${dateStr}"`
-                ].join(",");
-                csvContent += row + "\r\n";
-            });
-
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", `BOXYARD_Opportunities_${new Date().toISOString().slice(0, 10)}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showInternalAlert("Opportunities spreadsheet export has commenced successfully.", "Export Ready");
-        }
-
-        function updateLeadsBadge() {
-            document.getElementById('leadsBadgeCounter').innerText = leadsStore.length;
-        }
-
-        function formatTimeAgo(timestamp) {
-            const sec = Math.floor((Date.now() - timestamp) / 1000);
-            if (sec < 3600) return `${Math.floor(sec / 60)}m ago`;
-            if (sec < 86400) return `${Math.floor(sec / 3600)}h ago`;
-            return `${Math.floor(sec / 86400)}d ago`;
-        }
-
-        /* ---------------- INQUIRY MODAL ACTIONS ---------------- */
-        function openInquiryModal(propId, titleEscaped) {
             document.getElementById('modalPropId').value = propId;
+            document.getElementById('modalOwnerId').value = ownerId || '';
             document.getElementById('modalPropTitle').innerText = unescape(titleEscaped);
+            document.getElementById('modalBuyerName').value = currentUser.name || '';
+            document.getElementById('modalBuyerPhone').value = currentUser.contact || '';
             document.getElementById('leadInquiryModal').style.display = 'flex';
         }
 
-        function closeInquiryModal() {
-            document.getElementById('leadInquiryModal').style.display = 'none';
+        function closeInquiryModal() { document.getElementById('leadInquiryModal').style.display = 'none'; }
+
+        async function submitBuyerInquiry(e) {
+            e.preventDefault();
+            try {
+                const res = await apiRequest({
+                    action: 'submitLead',
+                    propertyId: document.getElementById('modalPropId').value,
+                    ownerId: document.getElementById('modalOwnerId').value,
+                    buyerName: document.getElementById('modalBuyerName').value.trim(),
+                    leadContact: document.getElementById('modalBuyerPhone').value.trim(),
+                    message: document.getElementById('modalBuyerNote').value.trim()
+                });
+                closeInquiryModal();
+                showInternalAlert(res.message || 'Your enquiry has been delivered directly to the property owner.', 'Enquiry Sent');
+            } catch (err) {
+                showInternalAlert('Network error while sending inquiry.', 'Error');
+            }
         }
 
-        function submitBuyerInquiry(e) {
-            e.preventDefault();
-            const propId = document.getElementById('modalPropId').value;
-            const buyerName = document.getElementById('modalBuyerName').value.trim();
-            const buyerPhone = document.getElementById('modalBuyerPhone').value.trim();
-            const buyerNote = document.getElementById('modalBuyerNote').value.trim();
-
-            const propObj = propertyStore.find(p => p.id === propId);
-
-            const newLead = {
-                leadId: `LD-${Math.floor(100 + Math.random() * 900)}`,
-                propId: propId,
-                propTitle: propObj ? (propObj.society ? `${propObj.society} (${propObj.locality})` : propObj.title) : "Marketplace Residence",
-                buyerName: buyerName,
-                buyerPhone: buyerPhone,
-                buyerNote: buyerNote,
-                timestamp: Date.now()
-            };
-
-            leadsStore.unshift(newLead);
-            localStorage.setItem('by_leads', JSON.stringify(leadsStore));
-
-            closeInquiryModal();
-            updateLeadsBadge();
-            renderLeadsPipeline();
-
-            showInternalAlert(`Your enquiry has been delivered directly to the property owner. They will connect with you on WhatsApp / Phone.`, "Enquiry Sent");
+        function exportOpportunitiesToExcel() {
+            if (!leadsStore.length) return showInternalAlert("No opportunity records found to export.", "Export Notice");
+            let csvContent = "data:text/csv;charset=utf-8,Lead ID,Property ID,Buyer Name,Contact,Message,Date\r\n";
+            leadsStore.forEach(l => {
+                csvContent += [l.leadId, l.propertyId, `"${(l.buyerName||'').replace(/"/g,'""')}"`, `"${l.buyerContact||''}"`, `"${(l.message||'').replace(/"/g,'""')}"`, `"${l.createdAt||''}"`].join(",") + "\r\n";
+            });
+            const link = document.createElement("a");
+            link.href = encodeURI(csvContent);
+            link.download = `BOXYARD_Opportunities_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
 
         function sharePropertyWhatsApp(titleEsc, price, loc) {
@@ -2909,67 +2780,34 @@
             window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
         }
 
-        /* ---------------- EMI CALCULATOR ENGINE ---------------- */
+        /* ---------------- EMI CALCULATOR ---------------- */
         function recalculateEMI() {
-            const rawP = document.getElementById('calcPrincipal').value.replace(/[^0-9]/g, '');
-            const P = Number(rawP) || 0;
+            const P = Number(document.getElementById('calcPrincipal').value.replace(/[^0-9]/g, '')) || 0;
             const annualRate = parseFloat(document.getElementById('calcRate').value) || 0;
             const tenureYears = parseFloat(document.getElementById('calcTenure').value) || 0;
-
             if (P <= 0 || annualRate <= 0 || tenureYears <= 0) return;
-
             const r = annualRate / 12 / 100;
             const n = tenureYears * 12;
-
             const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
             const totalRepayment = emi * n;
             const totalInterest = totalRepayment - P;
-
             document.getElementById('resMonthlyEmi').innerText = `₹ ${Math.round(emi).toLocaleString('en-IN')}`;
             document.getElementById('resTotalInterest').innerText = `₹ ${Math.round(totalInterest).toLocaleString('en-IN')}`;
             document.getElementById('resTotalRepayment').innerText = `₹ ${Math.round(totalRepayment).toLocaleString('en-IN')}`;
         }
 
-        /* ---------------- NAVIGATION CONTROLLER ---------------- */
+        /* ---------------- NAVIGATION ---------------- */
         function switchTab(targetTab) {
             document.querySelectorAll('section').forEach(sec => sec.classList.remove('active-section'));
             document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
-
             const targetSec = document.getElementById(`sec-${targetTab}`);
             if (targetSec) targetSec.classList.add('active-section');
-
             const navBtn = document.getElementById(`tab-${targetTab}`);
             if (navBtn) navBtn.classList.add('active');
-
             if (targetTab === 'dashboard') renderMarketplaceListings();
             if (targetTab === 'myprops') renderUserOwnedListings();
-            if (targetTab === 'leads') {
-                renderLeadsPipeline();
-                updateLeadsBadge();
-            }
-
+            if (targetTab === 'leads') loadLeadsFromSheet();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        /* ---------------- PROFILE CONFIGURATION ---------------- */
-        function saveProfileConfiguration() {
-            const name = document.getElementById('profInputName').value;
-            const phone = document.getElementById('profInputPhone').value;
-            document.getElementById('profileDisplayName').innerText = name;
-            document.getElementById('profilePhoneDisplay').innerText = `+91 ${phone}`;
-            document.getElementById('profileInitialBadge').innerText = name.charAt(0).toUpperCase() || 'U';
-            showInternalAlert("Your operational profile settings have been stored securely.", "Profile Saved");
-        }
-
-        function clearLocalDatabase() {
-            showInternalConfirm(
-                "Reset all listings, opportunities, and user profile data back to factory system defaults?",
-                "Reset Application Database",
-                () => {
-                    localStorage.clear();
-                    location.reload();
-                }
-            );
         }
     </script>
 </body>
