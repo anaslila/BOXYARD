@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>BOXYARD — v1.16</title>
+    <title>BOXYARD — v1.17</title>
 
     <!-- Meta / SEO / iOS PWA Integration -->
     <meta name="application-name" content="BOXYARD">
@@ -1371,7 +1371,7 @@
         <div class="dev-notif-card" onclick="event.stopPropagation()">
             <div id="devNotifList" class="dev-notif-scroll-list"></div>
             <div class="dev-notif-footer">
-                <button type="button" class="btn-boxy btn-boxy-primary" style="width:100%; padding:10px;" onclick="closeDevNotification()">OK, GOT IT</button>
+                <button type="button" class="btn-boxy btn-boxy-primary" id="btnDevNotifNext" style="width:100%; padding:10px;" onclick="advanceDevNotification()">OK, GOT IT</button>
             </div>
         </div>
     </div>
@@ -1446,6 +1446,10 @@
 
             <div class="filter-panel">
                 <div class="filter-grid">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Property ID / Project</label>
+                        <input type="text" id="filterPropSearch" class="searchable-input" placeholder="e.g. PROP-100101 or Oberoi" oninput="visibleMarketCount = PAGE_SIZE; renderMarketplaceListings()">
+                    </div>
                     <div class="form-group" style="margin-bottom:0;">
                         <label>City Location</label>
                         <select id="filterCitySelect" class="searchable-input" onchange="visibleMarketCount = PAGE_SIZE; renderMarketplaceListings()">
@@ -2006,6 +2010,7 @@
         const PAGE_SIZE = 15;
         let userIdCheckTimer = null;
         let isUserIdAvailable = true;
+        let devNotifQueue = [];
 
         /* ---------------- INTERNAL DIALOGS ---------------- */
         function showInternalAlert(message, title = "Notification", callback = null) {
@@ -2137,36 +2142,56 @@
 
                 if (eligible.length === 0) return;
 
-                const listEl = document.getElementById('devNotifList');
-                listEl.innerHTML = eligible.map(item => {
-                    const imgHtml = item.image
-                        ? `<img class="dev-notif-img" src="${item.image}" alt="Announcement" onerror="this.style.display='none'">`
-                        : '';
-                    const titleHtml = item.title
-                        ? `<div class="dev-notif-title">${item.title}</div>`
-                        : '';
-                    const bodyHtml = item.body
-                        ? `<div class="dev-notif-text" style="margin-bottom:0;">${item.body}</div>`
-                        : '';
-                    return `
-                        <div class="dev-notif-item">
-                            ${imgHtml}
-                            <div class="dev-notif-body">
-                                ${titleHtml}
-                                ${bodyHtml}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
+                devNotifQueue = eligible;
+                renderCurrentDevNotification();
                 document.getElementById('devNotificationOverlay').style.display = 'flex';
             } catch (e) {
                 // Silent fail if notification tab is empty or unreachable
             }
         }
 
+        function renderCurrentDevNotification() {
+            const listEl = document.getElementById('devNotifList');
+            const btnEl = document.getElementById('btnDevNotifNext');
+            if (!devNotifQueue.length) {
+                document.getElementById('devNotificationOverlay').style.display = 'none';
+                return;
+            }
+            const item = devNotifQueue[0];
+            const imgHtml = item.image
+                ? `<img class="dev-notif-img" src="${item.image}" alt="Announcement" onerror="this.style.display='none'">`
+                : '';
+            const titleHtml = item.title
+                ? `<div class="dev-notif-title">${item.title}</div>`
+                : '';
+            const bodyHtml = item.body
+                ? `<div class="dev-notif-text" style="margin-bottom:0;">${item.body}</div>`
+                : '';
+
+            listEl.innerHTML = `
+                <div class="dev-notif-item">
+                    ${imgHtml}
+                    <div class="dev-notif-body">
+                        ${titleHtml}
+                        ${bodyHtml}
+                    </div>
+                </div>
+            `;
+            listEl.scrollTop = 0;
+            btnEl.innerText = devNotifQueue.length > 1 ? `OK, GOT IT (${devNotifQueue.length - 1} more)` : 'OK, GOT IT';
+        }
+
+        function advanceDevNotification() {
+            devNotifQueue.shift();
+            if (devNotifQueue.length > 0) {
+                renderCurrentDevNotification();
+            } else {
+                document.getElementById('devNotificationOverlay').style.display = 'none';
+            }
+        }
+
         function closeDevNotification() {
-            document.getElementById('devNotificationOverlay').style.display = 'none';
+            advanceDevNotification();
         }
 
         /* ---------------- INIT ---------------- */
@@ -3027,6 +3052,13 @@
             const filtered = propertyStore.filter(p => {
                 // Archived / Sold listings are hidden from public marketplace
                 if (p.status === 'Archived') return false;
+                const propQuery = (document.getElementById('filterPropSearch')?.value || '').trim().toLowerCase();
+                if (propQuery) {
+                    const pid = (p.id || '').toLowerCase();
+                    const soc = (p.society || '').toLowerCase();
+                    const title = (p.title || '').toLowerCase();
+                    if (!pid.includes(propQuery) && !soc.includes(propQuery) && !title.includes(propQuery)) return false;
+                }
                 if (selCity && selCity !== 'All Cities' && (p.city || '').toLowerCase() !== selCity.toLowerCase()) return false;
                 if (selBhk && selBhk !== 'All BHKs' && p.bhk !== selBhk) return false;
                 if (selTx && selTx !== 'All Properties' && p.txType !== selTx) return false;
@@ -3123,6 +3155,9 @@
             if (t) t.value = 'All Properties';
             const bg = document.getElementById('filterBudgetSelect');
             if (bg) bg.value = 'Any Budget';
+            const ps = document.getElementById('filterPropSearch');
+            if (ps) ps.value = '';
+            visibleMarketCount = PAGE_SIZE;
             renderMarketplaceListings();
         }
 
