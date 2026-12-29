@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>BOXYARD — v1.07</title>
+    <title>BOXYARD — v1.12</title>
 
     <!-- Meta / SEO / iOS PWA Integration -->
     <meta name="application-name" content="BOXYARD">
@@ -115,6 +115,16 @@
             background: #0b592e;
         }
 
+        .btn-boxy-wa {
+            background: #128c7e;
+            color: #ffffff;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-boxy-wa:hover {
+            background: #0e7064;
+        }
+
         .badge-free {
             background: #2e7d32;
             color: #ffffff;
@@ -132,6 +142,16 @@
             padding: 3px 8px;
             font-weight: 700;
             border: 1px solid #000;
+            text-transform: uppercase;
+        }
+
+        .badge-archived {
+            background: #333333;
+            color: #ffffff;
+            font-size: 9px;
+            padding: 3px 7px;
+            font-weight: 700;
+            border: 1px solid #000000;
             text-transform: uppercase;
         }
 
@@ -341,9 +361,13 @@
             box-shadow: 2px 2px 0px var(--border-color);
         }
 
-        .searchable-input[readonly] {
-            background-color: #efefef;
-            color: #555555;
+        /* Greyed out read-only fields (no "cannot change" text needed) */
+        .searchable-input[readonly],
+        .searchable-input:disabled {
+            background-color: #e4e4e4;
+            color: #6f6f6f;
+            border-color: #9e9e9e;
+            box-shadow: none;
             cursor: not-allowed;
         }
 
@@ -399,6 +423,14 @@
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
             gap: 10px;
             align-items: flex-end;
+        }
+
+        /* Sub-tabs inside View Listings (Live vs Archived) */
+        .sub-filter-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
         }
 
         /* ------------------ PROPERTY GRID & CARDS ------------------ */
@@ -558,7 +590,7 @@
             padding-top: 10px;
         }
 
-        /* ------------------ SKELETON SHIMMER LOADING (NO PULSE) ------------------ */
+        /* ------------------ SKELETON SHIMMER LOADING ------------------ */
         .skel-card {
             background: var(--surface);
             border: 1px solid var(--border-color);
@@ -872,6 +904,113 @@
             color: #555555;
         }
 
+        /* ------------------ OPPORTUNITIES / LEADS CRM ------------------ */
+        .lead-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            margin-bottom: 12px;
+            box-shadow: 3px 3px 0px var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .lead-top-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .lead-prop-thumb {
+            width: 72px;
+            height: 60px;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            background: #f0f0f0;
+            flex-shrink: 0;
+        }
+
+        .lead-info-col {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .lead-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 4px;
+        }
+
+        .lead-name { font-size: 13px; font-weight: 700; color: var(--primary); }
+        .lead-time { font-size: 9px; font-weight: 600; color: #666666; }
+
+        .lead-prop-meta {
+            font-size: 11px;
+            font-weight: 700;
+            color: #111111;
+            margin-bottom: 2px;
+        }
+
+        .lead-msg-box {
+            font-size: 11px;
+            color: #333333;
+            background: #f9f9f9;
+            padding: 7px 9px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .lead-controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #e5e5e5;
+            padding-top: 9px;
+        }
+
+        .lead-action-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .lead-status-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .status-pill {
+            font-size: 9px;
+            font-weight: 700;
+            padding: 3px 7px;
+            border: 1px solid #000;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .status-New    { background: #e3f2fd; color: #0d47a1; }
+        .status-Hot    { background: #ffebee; color: #c62828; }
+        .status-Warm   { background: #fff3e0; color: #e65100; }
+        .status-Cold   { background: #eceff1; color: #37474f; }
+        .status-Lost   { background: #f5f5f5; color: #616161; }
+        .status-Booked { background: #e8f5e9; color: #1b5e20; }
+
+        .lead-status-select {
+            padding: 5px 8px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
         /* ------------------ MODALS ------------------ */
         .modal-shade {
             position: fixed;
@@ -1064,7 +1203,7 @@
             margin-top: 2px;
         }
 
-        /* ------------------ AI LOADER & LEADS ------------------ */
+        /* ------------------ AI LOADER & EMPTY ------------------ */
         .ai-center-overlay {
             position: fixed;
             inset: 0;
@@ -1084,28 +1223,6 @@
             align-items: center;
             gap: 12px;
         }
-
-        .lead-card {
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            padding: 12px;
-            margin-bottom: 10px;
-            box-shadow: 2px 2px 0px var(--border-color);
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .lead-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            border-bottom: 1px solid #f0f0f0;
-            padding-bottom: 6px;
-        }
-
-        .lead-name { font-size: 13px; font-weight: 700; color: var(--primary); }
-        .lead-time { font-size: 9px; font-weight: 600; color: #666666; }
 
         .empty-display-box {
             background: #ffffff;
@@ -1187,7 +1304,7 @@
         <div class="upload-spinner-box">
             <div class="boxy-rotating-spinner"></div>
             <div class="upload-status-heading" id="uploadHeadingText">Uploading Property Listing...</div>
-            <div class="upload-status-sub" id="uploadStepSubtext">Validating parameters &amp; syncing to Google Sheets...</div>
+            <div class="upload-status-sub" id="uploadStepSubtext">Uploading property listing...</div>
         </div>
     </div>
 
@@ -1266,7 +1383,7 @@
             <div id="marketplaceGrid" class="grid"></div>
         </section>
 
-        <!-- ================= SECTION 2: POST / EDIT PROPERTY ================= -->
+        <!-- ================= SECTION 2: POST PROPERTY ================= -->
         <section id="sec-post">
             <div class="section-header-box">
                 <div style="display:flex; align-items:center; gap:8px;">
@@ -1430,12 +1547,18 @@
             </div>
         </section>
 
-        <!-- ================= SECTION 3: VIEW LISTINGS ================= -->
+        <!-- ================= SECTION 3: VIEW LISTINGS (LIVE / ARCHIVED) ================= -->
         <section id="sec-myprops">
             <div class="section-header-box">
                 <h2>View Listings</h2>
                 <button class="btn-boxy btn-boxy-primary" onclick="initiateNewListing()">+ Post Another</button>
             </div>
+
+            <div class="sub-filter-tabs">
+                <button class="btn-boxy btn-boxy-primary" id="myFilterLive" onclick="setMyListingsFilter('Live')">Live (<span id="countMyLive">0</span>)</button>
+                <button class="btn-boxy" id="myFilterArchived" onclick="setMyListingsFilter('Archived')">Archived / Sold (<span id="countMyArchived">0</span>)</button>
+            </div>
+
             <div id="myPropsGrid" class="grid"></div>
         </section>
 
@@ -1446,9 +1569,12 @@
                     <h2>Direct Buyer Opportunities</h2>
                     <span class="meta-pill">Enquiries from your listings</span>
                 </div>
-                <button class="btn-boxy btn-boxy-excel" onclick="exportOpportunitiesToExcel()">
-                    <span>⬇ Export to Excel (.CSV)</span>
-                </button>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn-boxy" onclick="loadLeadsFromSheet()">Refresh</button>
+                    <button class="btn-boxy btn-boxy-excel" onclick="exportOpportunitiesToExcel()">
+                        <span>⬇ Export to Excel (.CSV)</span>
+                    </button>
+                </div>
             </div>
             <div id="leadsContainer"></div>
         </section>
@@ -1552,8 +1678,8 @@
 
                 <form id="authForm" onsubmit="handleAuthSubmit(event)">
                     <div class="form-group">
-                        <label id="authUserIdLabel">User ID / Username *</label>
-                        <input type="text" id="authUsername" class="searchable-input" placeholder="Choose unique User ID" required oninput="onSignupUserIdInput()">
+                        <label id="authUserIdLabel">Username *</label>
+                        <input type="text" id="authUsername" class="searchable-input" placeholder="Enter username" required oninput="onSignupUserIdInput()">
                         <div class="userid-status" id="userIdAvailabilityMsg"></div>
                     </div>
 
@@ -1576,7 +1702,7 @@
                 </form>
             </div>
 
-            <!-- LOGGED IN: PROFILE (User ID Locked, Name & Password Editable) -->
+            <!-- LOGGED IN: PROFILE (User ID & Username Greyed Out) -->
             <div class="form-layout-box" id="profileEditorBox" style="max-width:540px; margin:0 auto; display:none;">
                 <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid #eee;">
                     <div style="width:48px; height:48px; border:1px solid #000; background:var(--primary-light); display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; color:var(--primary);">
@@ -1584,13 +1710,19 @@
                     </div>
                     <div>
                         <div id="profileDisplayName" style="font-size:14px; font-weight:700;">Member</div>
-                        <div id="profilePhoneDisplay" style="font-size:11px; color:#666;">User ID: --</div>
+                        <div id="profilePhoneDisplay" style="font-size:11px; color:#666;">@username</div>
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label>User ID (Cannot Be Changed)</label>
-                    <input type="text" id="profInputUserId" class="searchable-input" readonly>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>User ID</label>
+                        <input type="text" id="profInputUserId" class="searchable-input" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="profInputUsername" class="searchable-input" readonly>
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -1731,7 +1863,7 @@
                     <textarea id="modalBuyerNote" class="boxy-textarea" style="height:65px;" placeholder="I want to schedule an inspection this weekend..."></textarea>
                 </div>
                 <div style="display:flex; gap:6px; margin-top:10px;">
-                    <button type="submit" class="btn-boxy btn-boxy-primary" style="flex:1;">Submit Inquiry</button>
+                    <button type="submit" class="btn-boxy btn-boxy-primary" style="flex:1;" id="btnSubmitInquiry">Submit Inquiry</button>
                     <button type="button" class="btn-boxy btn-boxy-cancel" onclick="closeInquiryModal()">Cancel</button>
                 </div>
             </form>
@@ -1742,6 +1874,8 @@
     <script>
         const API_URL = "https://script.google.com/macros/s/AKfycbxGaZiRdwzsVRQXtbmPYB3aewm-JKAl7nnhPuJS3GYf3FGrZHkpAde7M4imJetm5VNQ/exec";
         const IMGBB_KEY = "604b32bc71900c732957e84990c88bc6";
+        // Paste your ConvertAPI Secret / Token below to upload images via convertapi.com
+        const CONVERTAPI_SECRET = "";
         const FALLBACK_NO_IMAGE_URL = "https://t4.ftcdn.net/jpg/07/91/22/59/360_F_791225927_caRPPH99D6D1iFonkCRmCGzkJPf36QDw.jpg";
 
         let currentUser = JSON.parse(localStorage.getItem('by_user_session') || 'null');
@@ -1749,6 +1883,7 @@
         let leadsStore = [];
         let uploadedPhotoBuffer = [];
         let authMode = 'login';
+        let myListingsFilter = 'Live';
         let userIdCheckTimer = null;
         let isUserIdAvailable = true;
 
@@ -1789,6 +1924,21 @@
                 body: JSON.stringify(payload)
             });
             return await res.json();
+        }
+
+        /* ---------------- DATE FORMATTER (DD/MM/YYYY hh:mm AM/PM) ---------------- */
+        function formatIndianDateTime(val) {
+            if (!val) return '';
+            const d = new Date(val);
+            if (isNaN(d.getTime())) return String(val);
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const yyyy = d.getFullYear();
+            let hh = d.getHours();
+            const min = String(d.getMinutes()).padStart(2, '0');
+            const ampm = hh >= 12 ? 'PM' : 'AM';
+            hh = hh % 12 || 12;
+            return `${dd}/${mm}/${yyyy} ${String(hh).padStart(2, '0')}:${min} ${ampm}`;
         }
 
         /* ---------------- SKELETON SHIMMER ---------------- */
@@ -1855,14 +2005,14 @@
                 return;
             }
             if (val.length < 3) {
-                msgEl.innerText = 'User ID must be at least 3 characters.';
+                msgEl.innerText = 'Username must be at least 3 characters.';
                 msgEl.className = 'userid-status taken';
                 isUserIdAvailable = false;
                 submitBtn.disabled = true;
                 return;
             }
 
-            msgEl.innerText = 'Checking User ID availability...';
+            msgEl.innerText = 'Checking availability...';
             msgEl.className = 'userid-status checking';
             submitBtn.disabled = true;
 
@@ -1870,20 +2020,18 @@
                 try {
                     const res = await apiRequest({ action: 'checkUsername', username: val });
                     if (res.available === false || res.exists === true) {
-                        msgEl.innerText = '✕ This User ID is already taken. Try another.';
+                        msgEl.innerText = '✕ Already taken. Try another.';
                         msgEl.className = 'userid-status taken';
                         isUserIdAvailable = false;
                         submitBtn.disabled = true;
                     } else {
-                        msgEl.innerText = '✓ User ID is available!';
+                        msgEl.innerText = '✓ Available!';
                         msgEl.className = 'userid-status ok';
                         isUserIdAvailable = true;
                         submitBtn.disabled = false;
                     }
                 } catch (err) {
-                    // Fail open cleanly so signup can still validate server-side
-                    msgEl.innerText = 'Could not verify live; will check on submit.';
-                    msgEl.className = 'userid-status checking';
+                    msgEl.innerText = '';
                     isUserIdAvailable = true;
                     submitBtn.disabled = false;
                 }
@@ -1898,7 +2046,7 @@
             const contact = document.getElementById('authContact').value.trim();
 
             if (authMode === 'signup' && !isUserIdAvailable) {
-                showInternalAlert('Please choose an available User ID before signing up.', 'User ID Unavailable');
+                showInternalAlert('Please choose an available username before signing up.', 'Username Unavailable');
                 return;
             }
 
@@ -1950,8 +2098,9 @@
                 document.getElementById('profileEditorBox').style.display = 'block';
                 document.getElementById('profileInitialBadge').innerText = initial;
                 document.getElementById('profileDisplayName').innerText = currentUser.name;
-                document.getElementById('profilePhoneDisplay').innerText = `User ID: ${currentUser.userId}`;
+                document.getElementById('profilePhoneDisplay').innerText = `@${currentUser.username}`;
                 document.getElementById('profInputUserId').value = currentUser.userId;
+                document.getElementById('profInputUsername').value = currentUser.username;
                 document.getElementById('profInputName').value = currentUser.name;
                 document.getElementById('profInputNewPassword').value = '';
                 document.getElementById('profInputPhone').value = currentUser.contact || '';
@@ -1992,13 +2141,9 @@
                 currentUser.contact = newContact;
                 localStorage.setItem('by_user_session', JSON.stringify(currentUser));
                 refreshAuthUI();
-                showInternalAlert(res.status === 'success' ? (res.message || 'Profile updated successfully.') : 'Profile saved locally. Ensure updateProfile is deployed in Code.gs for sheet sync.', 'Profile Saved');
+                showInternalAlert(res.status === 'success' ? (res.message || 'Profile updated successfully.') : 'Profile updated locally.', 'Profile Saved');
             } catch (err) {
-                currentUser.name = newName;
-                currentUser.contact = newContact;
-                localStorage.setItem('by_user_session', JSON.stringify(currentUser));
-                refreshAuthUI();
-                showInternalAlert('Profile updated on this device.', 'Profile Saved');
+                showInternalAlert('Network error while saving profile.', 'Error');
             } finally {
                 btn.disabled = false;
                 btn.innerText = 'Save Changes';
@@ -2012,11 +2157,14 @@
                 localStorage.removeItem('by_user_session');
                 refreshAuthUI();
                 updateLeadsBadge();
+                renderUserOwnedListings();
                 switchTab('dashboard');
             });
         }
 
-        /* ---------------- SEARCHABLE TYPEAHEAD ENGINE ---------------- */
+        /* ---------------- SEARCHABLE TYPEAHEAD (AUTO-CLOSE ON TAB / FOCUS SWITCH) ---------------- */
+        let activeDropdownInstance = null;
+
         class SearchableTypeahead {
             constructor(containerId, options, config = {}) {
                 this.container = document.getElementById(containerId);
@@ -2043,6 +2191,18 @@
 
                 this.input.addEventListener('focus', () => this.openDropdown());
                 this.input.addEventListener('input', (e) => this.filterOptions(e.target.value));
+                this.input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Tab' || e.key === 'Escape') {
+                        this.closeDropdown();
+                    }
+                });
+                this.input.addEventListener('blur', () => {
+                    setTimeout(() => {
+                        if (!this.container.contains(document.activeElement)) {
+                            this.closeDropdown();
+                        }
+                    }, 150);
+                });
 
                 document.addEventListener('click', (e) => {
                     if (!this.container.contains(e.target)) this.closeDropdown();
@@ -2050,11 +2210,18 @@
             }
 
             openDropdown() {
+                if (activeDropdownInstance && activeDropdownInstance !== this) {
+                    activeDropdownInstance.closeDropdown();
+                }
+                activeDropdownInstance = this;
                 this.filterOptions(this.input.value);
                 this.tray.style.display = 'block';
             }
 
-            closeDropdown() { this.tray.style.display = 'none'; }
+            closeDropdown() {
+                this.tray.style.display = 'none';
+                if (activeDropdownInstance === this) activeDropdownInstance = null;
+            }
 
             filterOptions(query = '') {
                 const q = query.toLowerCase().trim();
@@ -2068,12 +2235,13 @@
                     const row = document.createElement('div');
                     row.className = 'dropdown-item-row';
                     row.textContent = item;
-                    row.onclick = () => {
+                    row.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
                         this.selectedValue = item;
                         this.input.value = item;
                         this.closeDropdown();
                         this.config.onChange(item);
-                    };
+                    });
                     this.tray.appendChild(row);
                 });
             }
@@ -2085,11 +2253,18 @@
             }
         }
 
+        // Global focusin guard: whenever focus shifts to ANY other input/button, close the open dropdown
+        document.addEventListener('focusin', (e) => {
+            if (activeDropdownInstance && !activeDropdownInstance.container.contains(e.target)) {
+                activeDropdownInstance.closeDropdown();
+            }
+        });
+
         let filterCity, filterBhk, filterTx, filterBudget;
         let formTx, formProp, formBhk, formCity, formFacing, formPossession, formParkingCount, formParkingType;
 
         function initSearchableControls() {
-            filterCity = new SearchableTypeahead('filterCityContainer', ['All Cities', 'Mumbai', 'Bengaluru', 'Delhi NCR', 'Pune', 'Hyderabad'], {
+            filterCity = new SearchableTypeahead('filterCityContainer', ['All Cities', 'Mumbai', 'Bengaluru', 'Delhi NCR', 'Pune', 'Hyderabad', 'Chennai', 'Kolkata'], {
                 initialValue: 'All Cities', placeholder: 'Filter City', onChange: () => renderMarketplaceListings()
             });
             filterBhk = new SearchableTypeahead('filterBhkContainer', ['All BHKs', '1 RK', '1 BHK', '2 BHK', '3 BHK', '4 BHK', '5+ BHK / NA'], {
@@ -2122,7 +2297,7 @@
             let digits = elem.value.replace(/[^0-9]/g, '');
             if (!digits) {
                 elem.value = '';
-                document.getElementById('priceWordDisplay').innerText = '';
+                if (elem.id === 'propPriceRaw') document.getElementById('priceWordDisplay').innerText = '';
                 return;
             }
             elem.value = Number(digits).toLocaleString('en-IN');
@@ -2150,18 +2325,122 @@
             files.forEach(file => {
                 const reader = new FileReader();
                 reader.onload = (event) => {
-                    uploadedPhotoBuffer.push({
+                    const entry = {
                         file: file,
                         url: event.target.result,
+                        hostedUrl: "",
+                        uploadStatus: "uploading",
                         tag: "Living Room",
                         customTag: "",
                         isCover: uploadedPhotoBuffer.length === 0
-                    });
+                    };
+                    uploadedPhotoBuffer.push(entry);
                     renderPhotoTiles();
+                    // Start instant background upload so Publish is fast
+                    convertAndHostImageInstant(entry);
                 };
                 reader.readAsDataURL(file);
             });
             e.target.value = '';
+        }
+
+        function compressImageToDataUrl(file, maxDim = 640, quality = 0.62) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("Could not read file"));
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error("Invalid image file"));
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w >= h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        // Keep strictly under Google Sheets 50,000 char cell limit
+                        let q = quality;
+                        let dataUrl = canvas.toDataURL("image/jpeg", q);
+                        while (dataUrl.length > 46000 && q > 0.25) {
+                            q -= 0.1;
+                            dataUrl = canvas.toDataURL("image/jpeg", q);
+                        }
+                        resolve(dataUrl);
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function uploadFileToImgBB(file) {
+            const dataUrl = await compressImageToDataUrl(file, 1024, 0.78);
+            const fd = new FormData();
+            fd.append("key", IMGBB_KEY);
+            fd.append("image", dataUrl.split(",")[1]);
+            const res = await fetch("https://api.imgbb.com/1/upload", {
+                method: "POST",
+                body: fd
+            });
+            if (!res.ok) throw new Error("Upload HTTP " + res.status);
+            const json = await res.json();
+            if (!json.success || !json.data || (!json.data.url && !json.data.display_url)) {
+                throw new Error("Image host did not return a URL");
+            }
+            return json.data.display_url || json.data.url;
+        }
+
+        async function convertAndHostImageInstant(entry) {
+            entry.uploadStatus = "uploading";
+            renderPhotoTiles();
+            let link = "";
+
+            // 1. Try ConvertAPI if secret is provided
+            if (CONVERTAPI_SECRET && CONVERTAPI_SECRET.trim() !== "") {
+                try {
+                    const fd = new FormData();
+                    fd.append("File", entry.file);
+                    fd.append("StoreFile", "true");
+                    const res = await fetch(`https://v2.convertapi.com/convert/any/to/jpg?Secret=${encodeURIComponent(CONVERTAPI_SECRET.trim())}`, {
+                        method: "POST",
+                        body: fd
+                    });
+                    const json = await res.json();
+                    if (json.Files && json.Files[0] && json.Files[0].Url) {
+                        link = json.Files[0].Url;
+                    }
+                } catch (e) { link = ""; }
+            }
+
+            // 2. Try ImgBB
+            if (!link) {
+                try {
+                    link = await uploadFileToImgBB(entry.file);
+                } catch (e) { link = ""; }
+            }
+
+            // 3. Guaranteed automatic fallback: compressed JPEG Data URL (works with zero API keys / zero CORS blocks)
+            if (!link) {
+                try {
+                    link = await compressImageToDataUrl(entry.file, 640, 0.62);
+                } catch (e) {
+                    link = entry.url;
+                }
+            }
+
+            entry.hostedUrl = link;
+            entry.uploadStatus = "ready";
+            renderPhotoTiles();
         }
 
         function renderPhotoTiles() {
@@ -2174,7 +2453,10 @@
                 const isCustomTag = photo.tag === 'Others';
                 tile.innerHTML = `
                     <img src="${photo.url}" alt="Property Asset" onerror="this.src='${FALLBACK_NO_IMAGE_URL}'">
-                    ${photo.isCover ? '<div class="cover-badge-selected">★ COVER PIC</div>' : ''}
+                    ${photo.isCover ? '<div class="cover-badge-selected" style="top:8px;left:8px;">★ COVER</div>' : ''}
+                    ${photo.uploadStatus === 'uploading' ? '<div style="position:absolute;top:8px;right:8px;background:#e65100;color:#fff;font-size:8px;font-weight:700;padding:2px 5px;border:1px solid #000;">Uploading...</div>' : ''}
+                    ${photo.uploadStatus === 'ready' ? '<div style="position:absolute;top:8px;right:8px;background:#2e7d32;color:#fff;font-size:8px;font-weight:700;padding:2px 5px;border:1px solid #000;">✓ Ready</div>' : ''}
+                    ${photo.uploadStatus === 'error' ? '<div style="position:absolute;top:8px;right:8px;background:#c62828;color:#fff;font-size:8px;font-weight:700;padding:2px 5px;border:1px solid #000;">Retry on Publish</div>' : ''}
                     <div class="tile-controls">
                         <select onchange="updatePhotoTag(${index}, this.value)">
                             <option value="Living Room" ${photo.tag === 'Living Room' ? 'selected' : ''}>Living Room</option>
@@ -2203,14 +2485,7 @@
             renderPhotoTiles();
         }
 
-        async function uploadFileToImgBB(file) {
-            const fd = new FormData();
-            fd.append("image", file);
-            const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, { method: "POST", body: fd });
-            const json = await res.json();
-            if (!json.success) throw new Error("Image upload failed");
-            return json.data.url;
-        }
+
 
         /* ---------------- AI DESCRIPTION GENERATOR ---------------- */
         function generateCleanAIDescription() {
@@ -2316,6 +2591,7 @@
             const locality = r.locality || '';
             const city = r.city || '';
             const society = r.society || locality || 'Exclusive Society';
+            const status = (r.status || 'Live').toString().trim() || 'Live';
 
             return {
                 id: r.propertyId || r.id || 'PROP',
@@ -2340,11 +2616,65 @@
                 amenities: Array.isArray(r.amenities) ? r.amenities : [],
                 images: imageObjs,
                 description: r.description || `Direct owner ${bhk} ${propType.toLowerCase()} in ${locality}, ${city} available ${(r.transactionType || 'For Sale').toLowerCase()} with zero brokerage.`,
-                timestamp: r.createdAt ? new Date(r.createdAt).getTime() : Date.now()
+                timestamp: r.createdAt ? new Date(r.createdAt).getTime() : Date.now(),
+                status: status
             };
         }
 
-        /* ---------------- POST / EDIT LISTING ---------------- */
+        /* ---------------- POST LISTING ---------------- */
+        function startEditingProperty(propId) {
+            const p = propertyStore.find(item => item.id === propId);
+            if (!p) return;
+
+            document.getElementById('editingPropertyId').value = p.id;
+            document.getElementById('formHeaderTitle').innerText = "Edit Listing Details";
+            document.getElementById('formEditBadge').style.display = "inline-block";
+            document.getElementById('formEditBadge').innerText = `Editing: ${p.id}`;
+            document.getElementById('formHeaderSub').innerText = "Update details and save directly";
+            document.getElementById('formSubmitBtn').innerText = "Save Listing Changes";
+
+            document.getElementById('propSociety').value = p.society || "";
+            document.getElementById('propLocality').value = p.locality || "";
+            document.getElementById('propPriceRaw').value = p.price ? Number(p.price).toLocaleString('en-IN') : "";
+            document.getElementById('priceWordDisplay').innerText = convertAmountToIndianWords(p.price);
+            document.getElementById('propCarpetArea').value = p.carpetArea || "";
+            document.getElementById('propSuperArea').value = p.superArea || "";
+            document.getElementById('propFloor').value = p.floor || "";
+            document.getElementById('propRera').value = (p.rera && p.rera !== 'NA') ? p.rera : "";
+            document.getElementById('propDescription').value = p.description || "";
+            updateCharCounter(document.getElementById('propDescription'));
+
+            formTx.setValue(p.txType || "For Sale");
+            formProp.setValue(p.propType || "Apartment");
+            formBhk.setValue(p.bhk || "2 BHK");
+            formCity.setValue(p.city || "Mumbai");
+            formFacing.setValue(p.facing || "");
+            formPossession.setValue(p.possession || "");
+            formParkingCount.setValue(p.parkingCount || "");
+            formParkingType.setValue(p.parkingType || "");
+
+            const allBoxes = document.querySelectorAll('input[name="amenityItem"]');
+            allBoxes.forEach(chk => {
+                chk.checked = (p.amenities && p.amenities.includes(chk.value));
+            });
+
+            if (p.images && p.images.length > 0 && p.images[0].url !== FALLBACK_NO_IMAGE_URL) {
+                uploadedPhotoBuffer = p.images.map((img, i) => ({
+                    url: img.url,
+                    hostedUrl: img.url,
+                    uploadStatus: "ready",
+                    tag: img.tag || "Living Room",
+                    customTag: "",
+                    isCover: i === 0
+                }));
+            } else {
+                uploadedPhotoBuffer = [];
+            }
+            renderPhotoTiles();
+            switchTab('post');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function initiateNewListing() {
             if (!currentUser) {
                 showInternalAlert('Please log in or sign up before posting a property.', 'Login Required', () => switchTab('profile'));
@@ -2386,19 +2716,24 @@
             const rawPrice = document.getElementById('propPriceRaw').value.replace(/[^0-9]/g, '');
             if (!rawPrice || Number(rawPrice) <= 0) return showInternalAlert('Please enter a valid property price value.', 'Price Invalid');
 
+            const editingId = document.getElementById('editingPropertyId').value.trim();
+            const isEditing = Boolean(editingId);
+
             const blurOverlay = document.getElementById('uploadPipelineOverlay');
-            document.getElementById('uploadHeadingText').innerText = "Publishing Property Listing...";
+            document.getElementById('uploadHeadingText').innerText = isEditing ? "Saving Listing Changes..." : "Publishing Property Listing...";
             blurOverlay.style.display = 'flex';
 
             try {
-                // Upload optional photos (up to 5). If none, automatically use placeholder URL.
                 let hostedUrls = [];
                 if (uploadedPhotoBuffer.length > 0) {
                     for (let i = 0; i < uploadedPhotoBuffer.length; i++) {
-                        document.getElementById('uploadStepSubtext').innerText = `Uploading photo ${i + 1} of ${uploadedPhotoBuffer.length}...`;
                         const item = uploadedPhotoBuffer[i];
-                        if (item.file) {
-                            hostedUrls.push(await uploadFileToImgBB(item.file));
+                        if (item.hostedUrl) {
+                            hostedUrls.push(item.hostedUrl);
+                        } else if (item.file) {
+                            document.getElementById('uploadStepSubtext').innerText = `Finalizing photo ${i + 1} of ${uploadedPhotoBuffer.length}...`;
+                            await convertAndHostImageInstant(item);
+                            if (item.hostedUrl) hostedUrls.push(item.hostedUrl);
                         } else if (item.url && item.url.startsWith('http')) {
                             hostedUrls.push(item.url);
                         }
@@ -2408,11 +2743,13 @@
                     hostedUrls = [FALLBACK_NO_IMAGE_URL];
                 }
 
-                document.getElementById('uploadStepSubtext').innerText = "Saving listing to Google Sheets...";
+                document.getElementById('uploadStepSubtext').innerText = isEditing ? "Uploading changes..." : "Uploading property listing...";
 
                 const selectedAmenities = Array.from(document.querySelectorAll('input[name="amenityItem"]:checked')).map(el => el.value);
                 const payload = {
-                    action: 'postProperty',
+                    action: isEditing ? 'updateProperty' : 'postProperty',
+                    propertyId: isEditing ? editingId : undefined,
+                    ownerId: currentUser.userId,
                     userId: currentUser.userId,
                     ownerName: currentUser.name || currentUser.username,
                     society: societyName,
@@ -2438,12 +2775,19 @@
 
                 const res = await apiRequest(payload);
                 if (res.status === 'success') {
+                    const existingProp = isEditing ? propertyStore.find(p => p.id === editingId) : null;
                     const localProp = normalizeProperty({
                         ...payload,
-                        propertyId: res.propertyId || 'PROP',
-                        createdAt: new Date().toISOString()
+                        propertyId: isEditing ? editingId : (res.propertyId || 'PROP'),
+                        createdAt: existingProp ? existingProp.timestamp : new Date().toISOString(),
+                        status: res.listingStatus || (existingProp ? existingProp.status : 'Live')
                     });
-                    propertyStore.unshift(localProp);
+                    if (isEditing) {
+                        const idx = propertyStore.findIndex(p => p.id === editingId);
+                        if (idx !== -1) propertyStore[idx] = localProp;
+                    } else {
+                        propertyStore.unshift(localProp);
+                    }
                     displaySuccessSummary(localProp);
                     cancelEditingState(false);
                     renderMarketplaceListings();
@@ -2476,7 +2820,7 @@
             switchTab(targetTab);
         }
 
-        /* ---------------- MARKETPLACE RENDERING ---------------- */
+        /* ---------------- MARKETPLACE (ONLY LIVE LISTINGS) ---------------- */
         function renderMarketplaceListings() {
             const grid = document.getElementById('marketplaceGrid');
             grid.innerHTML = '';
@@ -2487,6 +2831,8 @@
             const selBudget = filterBudget ? filterBudget.getValue() : 'Any Budget';
 
             const filtered = propertyStore.filter(p => {
+                // Archived / Sold listings are hidden from public marketplace
+                if (p.status === 'Archived') return false;
                 if (selCity && selCity !== 'All Cities' && p.city.toLowerCase() !== selCity.toLowerCase()) return false;
                 if (selBhk && selBhk !== 'All BHKs' && p.bhk !== selBhk) return false;
                 if (selTx && selTx !== 'All Properties' && p.txType !== selTx) return false;
@@ -2565,28 +2911,52 @@
             renderMarketplaceListings();
         }
 
-        /* ---------------- VIEW LISTINGS ---------------- */
+        /* ---------------- VIEW LISTINGS (MARK AS SOLD / ARCHIVE & TAKE LIVE) ---------------- */
+        function setMyListingsFilter(status) {
+            myListingsFilter = status;
+            document.getElementById('myFilterLive').className = status === 'Live' ? 'btn-boxy btn-boxy-primary' : 'btn-boxy';
+            document.getElementById('myFilterArchived').className = status === 'Archived' ? 'btn-boxy btn-boxy-primary' : 'btn-boxy';
+            renderUserOwnedListings();
+        }
+
         function renderUserOwnedListings() {
             const grid = document.getElementById('myPropsGrid');
             grid.innerHTML = '';
+
             if (!currentUser) {
+                document.getElementById('countMyLive').innerText = '0';
+                document.getElementById('countMyArchived').innerText = '0';
                 grid.innerHTML = `<div class="empty-display-box" style="grid-column:1/-1;">Please log in to view your listings.<br><br><button class="btn-boxy btn-boxy-primary" onclick="switchTab('profile')">Log In / Sign Up</button></div>`;
                 return;
             }
-            const userProps = propertyStore.filter(p => p.ownerId === currentUser.userId);
-            if (userProps.length === 0) {
-                grid.innerHTML = `<div class="empty-display-box" style="grid-column:1/-1;">You have no active listings published yet.</div>`;
+
+            const allMine = propertyStore.filter(p => p.ownerId === currentUser.userId);
+            const liveCount = allMine.filter(p => p.status !== 'Archived').length;
+            const archivedCount = allMine.filter(p => p.status === 'Archived').length;
+            document.getElementById('countMyLive').innerText = liveCount;
+            document.getElementById('countMyArchived').innerText = archivedCount;
+
+            const shown = allMine.filter(p => myListingsFilter === 'Archived' ? p.status === 'Archived' : p.status !== 'Archived');
+
+            if (shown.length === 0) {
+                grid.innerHTML = `<div class="empty-display-box" style="grid-column:1/-1;">${
+                    myListingsFilter === 'Archived' ? 'No archived or sold listings yet.' : 'You have no live listings published yet.'
+                }</div>`;
                 return;
             }
-            userProps.forEach(p => {
+
+            shown.forEach(p => {
                 const cover = p.images.find(img => img.isCover) || p.images[0] || { url: FALLBACK_NO_IMAGE_URL, tag: 'Property' };
                 const associatedLeads = leadsStore.filter(l => l.propertyId === p.id).length;
+                const isArchived = p.status === 'Archived';
+
                 const card = document.createElement('div');
                 card.className = 'prop-card';
                 card.innerHTML = `
                     <div class="card-cover-box" style="height:140px;">
                         <img src="${cover.url}" alt="${p.title}" onerror="this.src='${FALLBACK_NO_IMAGE_URL}'">
                         <div class="cover-tag-pill">ID: ${p.id}</div>
+                        ${isArchived ? '<div class="rera-stamp-pill badge-archived">ARCHIVED / SOLD</div>' : '<div class="rera-stamp-pill" style="color:#2e7d32;">● LIVE</div>'}
                     </div>
                     <div class="card-content">
                         <div>
@@ -2594,14 +2964,48 @@
                             <div class="card-project-name">${p.society}</div>
                             <div class="card-title">${p.title}</div>
                             <div class="card-loc">${p.locality}, ${p.city}</div>
-                            <div style="font-size:10px; font-weight:700; color:var(--primary); margin-top:4px;">Total Inquiries: ${associatedLeads} Active</div>
+                            <div style="font-size:10px; font-weight:700; color:var(--primary); margin-top:4px;">Total Inquiries: ${associatedLeads}</div>
                         </div>
-                        <div class="card-actions-bar">
-                            <button class="btn-boxy btn-boxy-primary" style="flex:1;" onclick="openFullscreenModal('${p.id}')">View Details</button>
+                        <div class="card-actions-bar" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px;">
+                            <button class="btn-boxy btn-boxy-primary" onclick="openFullscreenModal('${p.id}')">View</button>
+                            <button class="btn-boxy" style="color:var(--primary);" onclick="startEditingProperty('${p.id}')">Edit</button>
+                            ${isArchived
+                                ? `<button class="btn-boxy" style="color:#2e7d32;" onclick="toggleListingArchive('${p.id}', 'Live')">Take Live</button>`
+                                : `<button class="btn-boxy" style="color:#333;" onclick="toggleListingArchive('${p.id}', 'Archived')">Sold</button>`
+                            }
                         </div>
                     </div>
                 `;
                 grid.appendChild(card);
+            });
+        }
+
+        function toggleListingArchive(propId, targetStatus) {
+            const title = targetStatus === 'Archived' ? 'Mark as Sold & Archive' : 'Take Listing Live';
+            const msg = targetStatus === 'Archived'
+                ? 'This listing will be hidden from the public Marketplace and moved to your Archive. You can take it live again anytime.'
+                : 'This listing will immediately reappear in the public Marketplace for everyone to see.';
+
+            showInternalConfirm(msg, title, async () => {
+                // Optimistic UI update
+                const idx = propertyStore.findIndex(p => p.id === propId);
+                if (idx !== -1) propertyStore[idx].status = targetStatus;
+                renderMarketplaceListings();
+                renderUserOwnedListings();
+
+                try {
+                    const res = await apiRequest({
+                        action: 'togglePropertyStatus',
+                        propertyId: propId,
+                        ownerId: currentUser.userId,
+                        status: targetStatus
+                    });
+                    if (res.status !== 'success') {
+                        showInternalAlert(res.message || 'Could not update listing status. Please try again.', 'Sync Error');
+                    }
+                } catch (err) {
+                    showInternalAlert('Network error while updating listing status.', 'Error');
+                }
             });
         }
 
@@ -2682,7 +3086,7 @@
 
         function closeFullscreenModal() { document.getElementById('fullscreenDetailModal').style.display = 'none'; }
 
-        /* ---------------- LEADS ---------------- */
+        /* ---------------- OPPORTUNITIES / LEADS CRM (INSTANT UPDATE + STATUS + PROPERTY ICON) ---------------- */
         async function loadLeadsFromSheet() {
             const container = document.getElementById('leadsContainer');
             if (!currentUser) {
@@ -2698,6 +3102,7 @@
             }
             renderLeadsPipeline();
             updateLeadsBadge();
+            renderUserOwnedListings();
         }
 
         function renderLeadsPipeline() {
@@ -2707,23 +3112,70 @@
                 container.innerHTML = `<div class="empty-display-box">No buyer opportunities or enquiries recorded yet.</div>`;
                 return;
             }
+
             leadsStore.forEach(lead => {
+                const prop = propertyStore.find(p => p.id === lead.propertyId);
+                const thumbUrl = lead.propertyImage || (prop && prop.images && prop.images[0] ? prop.images[0].url : FALLBACK_NO_IMAGE_URL);
+                const propTitle = lead.propertyTitle || (prop ? `${prop.bhk} ${prop.propType}` : lead.propertyId);
+                const propLoc = lead.propertyLocation || (prop ? `${prop.locality}, ${prop.city}` : '');
+                const status = lead.leadStatus || 'New';
+                const contactRaw = (lead.buyerContact || '').toString().trim();
+                const phoneDigits = contactRaw.replace(/[^0-9]/g, '');
+                const waNumber = phoneDigits.length === 10 ? '91' + phoneDigits : phoneDigits;
+                const waText = encodeURIComponent(`Hi ${lead.buyerName || ''}, thank you for enquiring about ${propTitle}${propLoc ? ' in ' + propLoc : ''} on BOXYARD.`);
+
                 const card = document.createElement('div');
                 card.className = 'lead-card';
-                const contact = lead.buyerContact || '';
                 card.innerHTML = `
-                    <div class="lead-header">
-                        <div>
-                            <span class="lead-name">${lead.buyerName || 'Buyer'}</span>
-                            <span style="font-size:10px; color:#555; margin-left:6px;">• ${contact}</span>
+                    <div class="lead-top-row">
+                        <img src="${thumbUrl}" class="lead-prop-thumb" alt="Property" onerror="this.src='${FALLBACK_NO_IMAGE_URL}'" onclick="openFullscreenModal('${lead.propertyId}')" style="cursor:pointer;">
+                        <div class="lead-info-col">
+                            <div class="lead-header">
+                                <div>
+                                    <span class="lead-name">${lead.buyerName || 'Buyer'}</span>
+                                    <span style="font-size:10px; color:#555; margin-left:6px;">• ${contactRaw}</span>
+                                </div>
+                                <span class="lead-time">${formatIndianDateTime(lead.createdAt)}</span>
+                            </div>
+                            <div class="lead-prop-meta">${propTitle}${propLoc ? ' — ' + propLoc : ''} (${lead.propertyId})</div>
+                            <div class="lead-msg-box">"${lead.message || 'Interested in scheduling a site visit.'}"</div>
                         </div>
-                        <span class="lead-time">${lead.createdAt ? new Date(lead.createdAt).toLocaleDateString('en-IN') : ''}</span>
                     </div>
-                    <div style="font-size:11px; font-weight:700; color:#222;">Property ID: ${lead.propertyId}</div>
-                    <div style="font-size:11px; color:#444; background:#f9f9f9; padding:6px; border:1px solid #eee;">"${lead.message || 'Interested in scheduling a site visit.'}"</div>
+                    <div class="lead-controls-bar">
+                        <div class="lead-action-btns">
+                            ${waNumber ? `<button class="btn-boxy btn-boxy-wa" onclick="window.open('https://wa.me/${waNumber}?text=${waText}', '_blank')">WhatsApp</button>` : ''}
+                            ${phoneDigits ? `<button class="btn-boxy" onclick="window.location.href='tel:${contactRaw}'">Call</button>` : ''}
+                        </div>
+                        <div class="lead-status-group">
+                            <span class="status-pill status-${status}">${status}</span>
+                            <select class="lead-status-select" onchange="changeLeadStatus('${lead.leadId}', this.value)">
+                                <option value="New" ${status === 'New' ? 'selected' : ''}>New</option>
+                                <option value="Hot" ${status === 'Hot' ? 'selected' : ''}>Hot</option>
+                                <option value="Warm" ${status === 'Warm' ? 'selected' : ''}>Warm</option>
+                                <option value="Cold" ${status === 'Cold' ? 'selected' : ''}>Cold</option>
+                                <option value="Lost" ${status === 'Lost' ? 'selected' : ''}>Lost</option>
+                                <option value="Booked" ${status === 'Booked' ? 'selected' : ''}>Booked</option>
+                            </select>
+                        </div>
+                    </div>
                 `;
                 container.appendChild(card);
             });
+        }
+
+        async function changeLeadStatus(leadId, newStatus) {
+            const idx = leadsStore.findIndex(l => l.leadId === leadId);
+            if (idx !== -1) leadsStore[idx].leadStatus = newStatus;
+            renderLeadsPipeline();
+
+            try {
+                const res = await apiRequest({ action: 'updateLeadStatus', leadId: leadId, status: newStatus });
+                if (res.status !== 'success') {
+                    showInternalAlert(res.message || 'Could not save status.', 'Sync Error');
+                }
+            } catch (err) {
+                showInternalAlert('Network error updating lead status.', 'Error');
+            }
         }
 
         function updateLeadsBadge() { document.getElementById('leadsBadgeCounter').innerText = leadsStore.length; }
@@ -2738,6 +3190,7 @@
             document.getElementById('modalPropTitle').innerText = unescape(titleEscaped);
             document.getElementById('modalBuyerName').value = currentUser.name || '';
             document.getElementById('modalBuyerPhone').value = currentUser.contact || '';
+            document.getElementById('modalBuyerNote').value = '';
             document.getElementById('leadInquiryModal').style.display = 'flex';
         }
 
@@ -2745,27 +3198,75 @@
 
         async function submitBuyerInquiry(e) {
             e.preventDefault();
+            const btn = document.getElementById('btnSubmitInquiry');
+            btn.disabled = true;
+            btn.innerText = 'Sending...';
+
+            const propId = document.getElementById('modalPropId').value;
+            const ownerId = document.getElementById('modalOwnerId').value;
+            const buyerName = document.getElementById('modalBuyerName').value.trim();
+            const leadContact = document.getElementById('modalBuyerPhone').value.trim();
+            const message = document.getElementById('modalBuyerNote').value.trim();
+
             try {
                 const res = await apiRequest({
                     action: 'submitLead',
-                    propertyId: document.getElementById('modalPropId').value,
-                    ownerId: document.getElementById('modalOwnerId').value,
-                    buyerName: document.getElementById('modalBuyerName').value.trim(),
-                    leadContact: document.getElementById('modalBuyerPhone').value.trim(),
-                    message: document.getElementById('modalBuyerNote').value.trim()
+                    propertyId: propId,
+                    ownerId: ownerId,
+                    buyerName: buyerName,
+                    leadContact: leadContact,
+                    message: message
                 });
+
                 closeInquiryModal();
+
+                // Immediately push into UI state without full website refresh
+                if (res.status === 'success' && currentUser && ownerId === currentUser.userId) {
+                    const prop = propertyStore.find(p => p.id === propId);
+                    const newLead = res.lead || {
+                        leadId: 'LEAD-' + Date.now(),
+                        propertyId: propId,
+                        ownerId: ownerId,
+                        buyerName: buyerName,
+                        buyerContact: leadContact,
+                        message: message,
+                        createdAt: new Date().toISOString(),
+                        leadStatus: 'New'
+                    };
+                    if (prop) {
+                        newLead.propertyTitle = `${prop.bhk} ${prop.propType}`;
+                        newLead.propertyLocation = `${prop.locality}, ${prop.city}`;
+                        newLead.propertyImage = prop.images && prop.images[0] ? prop.images[0].url : FALLBACK_NO_IMAGE_URL;
+                    }
+                    leadsStore.unshift(newLead);
+                    updateLeadsBadge();
+                    renderLeadsPipeline();
+                    renderUserOwnedListings();
+                }
+
                 showInternalAlert(res.message || 'Your enquiry has been delivered directly to the property owner.', 'Enquiry Sent');
             } catch (err) {
                 showInternalAlert('Network error while sending inquiry.', 'Error');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Submit Inquiry';
             }
         }
 
         function exportOpportunitiesToExcel() {
             if (!leadsStore.length) return showInternalAlert("No opportunity records found to export.", "Export Notice");
-            let csvContent = "data:text/csv;charset=utf-8,Lead ID,Property ID,Buyer Name,Contact,Message,Date\r\n";
+            let csvContent = "data:text/csv;charset=utf-8,Lead ID,Property ID,Property,Buyer Name,Contact,Status,Message,Date\r\n";
             leadsStore.forEach(l => {
-                csvContent += [l.leadId, l.propertyId, `"${(l.buyerName||'').replace(/"/g,'""')}"`, `"${l.buyerContact||''}"`, `"${(l.message||'').replace(/"/g,'""')}"`, `"${l.createdAt||''}"`].join(",") + "\r\n";
+                csvContent += [
+                    l.leadId,
+                    l.propertyId,
+                    `"${(l.propertyTitle||'').replace(/"/g,'""')}"`,
+                    `"${(l.buyerName||'').replace(/"/g,'""')}"`,
+                    `"${l.buyerContact||''}"`,
+                    `"${l.leadStatus||'New'}"`,
+                    `"${(l.message||'').replace(/"/g,'""')}"`,
+                    `"${formatIndianDateTime(l.createdAt)}"`
+                ].join(",") + "\r\n";
             });
             const link = document.createElement("a");
             link.href = encodeURI(csvContent);
@@ -2798,6 +3299,7 @@
 
         /* ---------------- NAVIGATION ---------------- */
         function switchTab(targetTab) {
+            if (activeDropdownInstance) activeDropdownInstance.closeDropdown();
             document.querySelectorAll('section').forEach(sec => sec.classList.remove('active-section'));
             document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
             const targetSec = document.getElementById(`sec-${targetTab}`);
